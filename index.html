@@ -3788,6 +3788,28 @@
       };
     }
 
+    const AUTH_ACCOUNTS_KEY = 'binmed_gpa_accounts_v1';
+    const AUTH_SESSION_KEY = 'binmed_gpa_session_v1';
+    const DEFAULT_CLOUD_URL = 'https://binmedgpa-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const DEVICE_SYNC_ID = (() => {
+      try {
+        let id = localStorage.getItem('binmed_gpa_device_id_v1');
+        if (!id) {
+          id = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem('binmed_gpa_device_id_v1', id);
+        }
+        return id;
+      } catch (e) {
+        return 'dev_' + Math.random().toString(36).slice(2, 10);
+      }
+    })();
+    let cloudSyncTimer = null;
+    let cloudPollTimer = null;
+    let cloudSyncInFlight = false;
+    let cloudNeedFollowupPush = false;
+    let cloudPendingPushAccount = null;
+    let lastCloudErrorToastAt = 0;
+
     let state = loadState();
     let activeTab = 'transcript';
     let filterYear = 'ALL';
@@ -3808,27 +3830,6 @@
       ],
       simCorrect: 52
     };
-
-    const AUTH_ACCOUNTS_KEY = 'binmed_gpa_accounts_v1';
-    const AUTH_SESSION_KEY = 'binmed_gpa_session_v1';
-    const DEFAULT_CLOUD_URL = 'https://binmedgpa-default-rtdb.asia-southeast1.firebasedatabase.app';
-    const DEVICE_SYNC_ID = (() => {
-      try {
-        let id = localStorage.getItem('binmed_gpa_device_id_v1');
-        if (!id) {
-          id = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-          localStorage.setItem('binmed_gpa_device_id_v1', id);
-        }
-        return id;
-      } catch (e) {
-        return 'dev_' + Math.random().toString(36).slice(2, 10);
-      }
-    })();
-    let cloudSyncTimer = null;
-    let cloudPollTimer = null;
-    let cloudSyncInFlight = false;
-    let cloudPendingPushAccount = null;
-    let lastCloudErrorToastAt = 0;
 
     function getAccountCloudUrl(account) {
       return (account && account.cloudUrl && account.cloudUrl.trim())
@@ -7143,6 +7144,11 @@
 
     async function pushAccountToCloud(account, silent = false, useKeepalive = false) {
       if (!account) return false;
+      if (cloudSyncInFlight && !useKeepalive) {
+        cloudNeedFollowupPush = true;
+        cloudPendingPushAccount = account;
+        return false;
+      }
       const statusEl = document.getElementById('authCloudStatus');
       cloudSyncInFlight = true;
       setNavSyncIndicator('syncing');
@@ -7156,7 +7162,7 @@
           (typeof account.cloudRevision === 'number') ? account.cloudRevision : 0
         );
         const nextRev = curRev + 1;
-        const bodyStr = JSON.stringify({
+        const recordPayload = {
           id: account.id,
           username: account.username,
           displayName: account.displayName,
@@ -7169,14 +7175,18 @@
           deviceId: DEVICE_SYNC_ID,
           stateJson: JSON.stringify(state),
           state: state
-        });
+        };
+        let bodyStr = JSON.stringify(recordPayload);
+        if (useKeepalive && bodyStr.length >= 58000) {
+          delete recordPayload.state;
+          bodyStr = JSON.stringify(recordPayload);
+        }
         const fetchOpts = {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           cache: 'no-store',
           body: bodyStr
         };
-        // keepalive has a ~64KB browser limit; only attach when payload fits safely
         if (useKeepalive && bodyStr.length < 60000) {
           fetchOpts.keepalive = true;
         }
@@ -7209,6 +7219,12 @@
         return false;
       } finally {
         cloudSyncInFlight = false;
+        if (cloudNeedFollowupPush) {
+          cloudNeedFollowupPush = false;
+          const nextAcc = cloudPendingPushAccount || getCurrentAccount();
+          cloudPendingPushAccount = null;
+          if (nextAcc) setTimeout(() => pushAccountToCloud(nextAcc, true), 120);
+        }
       }
     }
 
@@ -7293,10 +7309,18 @@
       cloudPollTimer = setInterval(() => {
         if (document.visibilityState !== 'visible') return;
         const acc = getCurrentAccount();
-        if (acc && !cloudSyncTimer) {
+        if (!acc || cloudSyncTimer || cloudSyncInFlight) return;
+        const lp = loadAccountPayload(acc.id);
+        if (lp && lp.dirty) {
+          pushAccountToCloud(acc, true);
+        } else {
           pullAccountFromCloud(acc, true, true);
         }
       }, 8000);
+
+      window.addEventListener('beforeunload', () => {
+        flushPendingCloudPush(true);
+      });
 
       document.addEventListener('visibilitychange', () => {
         const acc = getCurrentAccount();
@@ -8314,9 +8338,8 @@
 
         const preferCloud = Boolean(cloudState) && (
           !localState ||
-          !localDirty ||
           cloudRev > localRev ||
-          (cloudRev === localRev && cloudTime >= localTime)
+          (cloudRev === localRev && (!localDirty || cloudTime >= localTime))
         );
 
         if (preferCloud) {
@@ -10899,11 +10922,13 @@
 
     // Init on DOM ready
     window.addEventListener('DOMContentLoaded', () => {
+      state = loadState();
       hydrateBinmedAvatars();
       bindEvents();
       bindAuthEvents();
       updateAuthUI();
       syncPlannerInputsFromState();
+      setSemesterViewMode(semesterViewMode);
       renderAll();
       initTermsConsent();
       initGuidedTourEvents();
@@ -10914,7 +10939,12 @@
       initBinmedSplashScreen();
       const activeAcc = getCurrentAccount();
       if (activeAcc) {
-        pullAccountFromCloud(activeAcc, true, true);
+        const localPayload = loadAccountPayload(activeAcc.id);
+        if (localPayload && localPayload.dirty) {
+          pushAccountToCloud(activeAcc, true);
+        } else {
+          pullAccountFromCloud(activeAcc, true, true);
+        }
       }
       startRealtimeCloudSync();
     });
