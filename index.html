@@ -2822,31 +2822,54 @@
 
           <!-- Multi-Device Sync Panel -->
           <div id="authSyncPanel" class="hidden space-y-3.5">
-            <!-- Automatic Cloud Sync (Firebase RTDB REST) -->
+            <!-- Step-by-Step User Guide for Multi-Device Sync -->
+            <div class="p-3.5 rounded-xl bg-white border border-[#D2DEF2] space-y-2.5">
+              <div class="flex items-center gap-2.5">
+                <img data-sticker="working" alt="Hướng dẫn đồng bộ" class="w-10 h-10 object-contain shrink-0 binmed-sticker" />
+                <div>
+                  <div class="text-xs font-extrabold text-[#0A1A44]">Hướng dẫn đồng bộ Điện thoại ↔ Máy tính</div>
+                  <div class="text-[11px] text-[#3F5380]">Chỉ cần 3 bước đơn giản — không cần cấu hình thêm</div>
+                </div>
+              </div>
+              <ol class="space-y-1.5 text-[11.5px] text-slate-700 leading-relaxed pl-0.5">
+                <li class="flex items-start gap-2">
+                  <span class="w-4.5 h-4.5 min-w-[18px] rounded-full bg-[#EAF4FF] text-[#1553D6] font-extrabold text-[10px] flex items-center justify-center mt-0.5">1</span>
+                  <span><strong>Trên thiết bị có sẵn điểm (PC hoặc điện thoại):</strong> Đăng nhập tài khoản rồi bấm <strong>“Đẩy lên Cloud”</strong> (hoặc bấm nút <strong>Đồng bộ</strong> ở trên) để lưu bảng điểm mới nhất.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-4.5 h-4.5 min-w-[18px] rounded-full bg-[#EAF4FF] text-[#1553D6] font-extrabold text-[10px] flex items-center justify-center mt-0.5">2</span>
+                  <span><strong>Trên thiết bị thứ hai:</strong> Đăng nhập <strong>đúng Email/Tên đăng nhập &amp; Mật khẩu</strong> đó — toàn bộ điểm số sẽ tự động tải về ngay.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-4.5 h-4.5 min-w-[18px] rounded-full bg-[#EAF4FF] text-[#1553D6] font-extrabold text-[10px] flex items-center justify-center mt-0.5">3</span>
+                  <span><strong>Tự động đồng bộ 2 chiều:</strong> Mọi chỉnh sửa sau này tự đồng bộ qua lại sau vài giây. Nếu muốn cập nhật ngay lập tức, chỉ cần bấm <strong>“Kéo từ Cloud về”</strong>.</span>
+                </li>
+              </ol>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1.5 border-t border-slate-100 text-[10.5px] text-[#3F5380] font-semibold">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Đã đồng bộ</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Đang đồng bộ</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Mất kết nối mạng</span>
+              </div>
+            </div>
+
+            <!-- Automatic Cloud Sync Controls (URL hidden; one-click sync) -->
             <div class="p-3.5 rounded-xl bg-[#F2F7FF] border border-[#B3D6FF] space-y-2.5">
               <div class="text-xs font-extrabold text-[#0A1A44] flex items-center gap-1.5">
                 <i data-lucide="cloud" class="w-4 h-4 text-emerald-600"></i>
-                <span>Đồng bộ Cloud tự động (Firebase Realtime DB)</span>
+                <span>Đồng bộ BINMED Cloud tự động</span>
               </div>
               <p class="text-[11px] text-emerald-700 font-medium leading-relaxed">
-                Đã kết nối sẵn máy chủ <strong>BINMED Cloud</strong> — mọi thay đổi điểm số và mục tiêu GPA của tài khoản đều tự động đồng bộ giữa điện thoại và máy tính.
+                Hệ thống đã kết nối sẵn <strong>BINMED Cloud</strong>. Bạn chỉ cần bấm nút bên dưới để đồng bộ ngay bất cứ lúc nào.
               </p>
-              <div class="flex gap-2">
-                <input id="authCloudUrl" type="url" placeholder="https://your-project-default-rtdb.firebaseio.com"
-                  class="flex-1 px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                <button id="btnSaveCloudUrl" type="button"
-                  class="px-3 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition shrink-0">
-                  Lưu URL
-                </button>
-              </div>
+              <input id="authCloudUrl" type="hidden" />
               <div class="flex flex-wrap gap-2">
                 <button id="btnPushCloud" type="button"
-                  class="flex-1 px-3 py-2 text-xs font-bold text-[#10285C] bg-white hover:bg-[#EAF4FF] border border-[#D2DEF2] rounded-xl inline-flex items-center justify-center gap-1.5 transition">
-                  <i data-lucide="cloud-upload" class="w-3.5 h-3.5 text-[#1F6FFF]"></i>
+                  class="flex-1 px-3 py-2.5 text-xs font-extrabold text-white bg-gradient-to-r from-[#0B3DDB] to-[#1F6FFF] hover:brightness-110 rounded-xl inline-flex items-center justify-center gap-1.5 shadow-xs transition">
+                  <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i>
                   <span>Đẩy lên Cloud</span>
                 </button>
                 <button id="btnPullCloud" type="button"
-                  class="flex-1 px-3 py-2 text-xs font-bold text-[#10285C] bg-white hover:bg-[#EAF4FF] border border-[#D2DEF2] rounded-xl inline-flex items-center justify-center gap-1.5 transition">
+                  class="flex-1 px-3 py-2.5 text-xs font-extrabold text-emerald-800 bg-white hover:bg-emerald-50 border border-emerald-300 rounded-xl inline-flex items-center justify-center gap-1.5 transition">
                   <i data-lucide="cloud-download" class="w-3.5 h-3.5 text-emerald-600"></i>
                   <span>Kéo từ Cloud về</span>
                 </button>
@@ -8611,9 +8634,16 @@
       {
         selector: '#btnOpenAuthModal',
         tab: 'transcript',
-        title: '8. Tài khoản & Đồng bộ đám mây',
-        desc: 'Tạo tài khoản có avatar riêng để toàn bộ bảng điểm và lộ trình GPA được tự động đồng bộ giữa điện thoại và máy tính.',
-        howTo: '💡 Cách dùng: Bấm "Đăng nhập" ở góc phải trên → tạo tài khoản mới hoặc đăng nhập, mọi thay đổi sau đó sẽ tự lưu lên đám mây.'
+        title: '8. Tài khoản cá nhân & Lưu tiến trình',
+        desc: 'Tạo tài khoản có avatar riêng để lưu giữ an toàn toàn bộ bảng điểm, môn học và lộ trình tốt nghiệp của bạn trên BINMED Cloud.',
+        howTo: '💡 Cách dùng: Bấm nút tài khoản ở góc phải trên → chọn "Tạo tài khoản" (nhớ tích giữ bảng điểm hiện tại) hoặc "Đăng nhập".'
+      },
+      {
+        selector: '#btnOpenAuthModal',
+        tab: 'transcript',
+        title: '9. Đồng bộ dữ liệu Điện thoại ↔ Máy tính',
+        desc: 'Dữ liệu tự động đồng bộ 2 chiều giữa tất cả thiết bị khi bạn đăng nhập cùng một tài khoản — không cần cài đặt hay nhập đường link nào.',
+        howTo: '💡 3 bước đồng bộ: (1) Trên máy có sẵn điểm, mở Tài khoản → bấm "Đồng bộ" (chấm xanh lá). (2) Trên điện thoại/PC khác, đăng nhập đúng tài khoản đó. (3) Mọi thay đổi sau này tự cập nhật sau vài giây (hoặc bấm "Kéo từ Cloud về" trong mục Đồng bộ).'
       }
     ];
 
