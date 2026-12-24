@@ -947,12 +947,23 @@
       #audioConsentCard,
       #legalPolicyCard,
       #transcriptImportCard,
-      #letterModal > div,
       #authModal > div,
       #courseModal > div {
         max-width: calc(100vw - 20px) !important;
         max-height: 90dvh !important;
         border-radius: 22px !important;
+      }
+      #letterModalCard {
+        width: 100% !important;
+        max-width: 100vw !important;
+        height: 92dvh !important;
+        max-height: 92dvh !important;
+        border-radius: 24px 24px 0 0 !important;
+        border-bottom: none !important;
+      }
+      #letterConfideChips button {
+        flex-shrink: 0;
+        white-space: nowrap;
       }
 
       /* Comfortable touch targets for drag handles and footer legal links */
@@ -1187,53 +1198,48 @@
     </div>
   </div>
 
-  <!-- Floating Glass Pill Navbar (BINMED Style) -->
-  <header class="sticky top-0 z-30 pt-3 pb-2 px-3 sm:px-6">
-    <div class="max-w-7xl mx-auto binmed-nav-shell px-3.5 sm:px-5 py-2">
-      <div class="flex items-center justify-between gap-2.5 min-h-[46px]">
+  <!-- Floating Glass Pill Navbar (BINMED Responsive Mobile + PC) -->
+  <header class="sticky top-0 z-30 pt-2 sm:pt-3 pb-1.5 sm:pb-2 px-2 sm:px-6">
+    <div class="max-w-7xl mx-auto binmed-nav-shell px-2.5 sm:px-5 py-1.5 sm:py-2">
+      <div class="flex items-center justify-between gap-2 min-h-[42px] sm:min-h-[46px]">
         <!-- Left: BINMED Brand & Mascot Logo -->
-        <div class="flex items-center gap-2.5 shrink-0">
-          <div class="w-10 h-10 rounded-full bg-[#EAF4FF] border border-[#B3D6FF] flex items-center justify-center shrink-0 shadow-xs overflow-hidden p-0.5" title="BINMED">
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#EAF4FF] border border-[#B3D6FF] flex items-center justify-center shrink-0 shadow-xs overflow-hidden p-0.5" title="BINMED GPA">
             <img class="binmed-avatar-img w-full h-full object-contain rounded-full" alt="BINMED Avatar" />
           </div>
-          <div class="leading-tight">
-            <div class="text-base font-black tracking-tight text-[#0A1A44]">BINMED</div>
+          <div class="leading-tight min-w-0">
+            <div class="text-sm sm:text-base font-black tracking-tight text-[#0A1A44] whitespace-nowrap">BINMED <span class="text-[#1F6FFF] hidden sm:inline">GPA</span></div>
             <div class="text-[9px] font-extrabold uppercase tracking-wider text-[#3F5380] hidden 2xl:block">BÌNH AN HỌC TẬP • VỮNG VÀNG BƯỚC TIẾP</div>
           </div>
         </div>
 
-        <!-- Center: Uppercase Navigation Pills -->
-        <nav class="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
-          <button type="button" data-tab="transcript" class="tab-btn active whitespace-nowrap px-2.5 xl:px-3 py-1.5 text-[11px] xl:text-[12px] uppercase tracking-wide flex items-center gap-1.5">
+        <!-- Center: Uppercase Navigation Pills (PC >= lg) -->
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-1.5" aria-label="Điều hướng chính">
+          <button type="button" data-tab="transcript" class="tab-btn active whitespace-nowrap px-3 xl:px-3.5 py-1.5 text-[11.5px] xl:text-[12px] uppercase tracking-wide flex items-center gap-1.5">
             <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
             <span>Bảng điểm</span>
           </button>
-          <button type="button" data-tab="planner" class="tab-btn whitespace-nowrap px-2.5 xl:px-3 py-1.5 text-[11px] xl:text-[12px] uppercase tracking-wide flex items-center gap-1.5">
+          <button type="button" data-tab="planner" class="tab-btn whitespace-nowrap px-3 xl:px-3.5 py-1.5 text-[11.5px] xl:text-[12px] uppercase tracking-wide flex items-center gap-1.5">
             <i data-lucide="target" class="w-3.5 h-3.5"></i>
             <span>Kế hoạch GPA</span>
           </button>
-          <button type="button" data-tab="mcq" class="tab-btn whitespace-nowrap px-2.5 xl:px-3 py-1.5 text-[11px] xl:text-[12px] uppercase tracking-wide flex items-center gap-1.5">
+          <button type="button" data-tab="mcq" class="tab-btn whitespace-nowrap px-3 xl:px-3.5 py-1.5 text-[11.5px] xl:text-[12px] uppercase tracking-wide flex items-center gap-1.5">
             <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
             <span>Tính câu thi</span>
           </button>
-          <button type="button" data-tab="reference" class="tab-btn whitespace-nowrap px-2.5 xl:px-3 py-1.5 text-[11px] xl:text-[12px] uppercase tracking-wide flex items-center gap-1.5">
+          <button type="button" data-tab="reference" class="tab-btn whitespace-nowrap px-3 xl:px-3.5 py-1.5 text-[11.5px] xl:text-[12px] uppercase tracking-wide flex items-center gap-1.5">
             <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
             <span>Quy chế</span>
           </button>
         </nav>
 
-        <!-- Right: Utility Icons (Desktop) + Mobile Tools Menu + Theme Toggle + prof.BIN Pill -->
-        <div class="flex items-center gap-1.5 shrink-0">
+        <!-- Right: Utility Icons (Desktop) + Mobile Tools Menu + Audio + Theme + Account Pill -->
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <div class="hidden md:flex items-center gap-1.5">
             <button id="btnExportPdf" type="button" title="Xuất báo cáo bảng điểm & lộ trình ra PDF"
               class="inline-flex items-center gap-1 p-2 2xl:px-2.5 2xl:py-1.5 text-xs font-bold text-[#10285C] bg-[#F4F8FF] hover:bg-[#EAF4FF] border border-[#D2DEF2] rounded-xl transition">
               <i data-lucide="file-text" class="w-3.5 h-3.5 text-[#1F6FFF]"></i>
               <span class="hidden 2xl:inline">PDF</span>
-            </button>
-            <button id="btnOpenSheetModal" type="button" title="Liên kết & đồng bộ Google Sheets"
-              class="inline-flex items-center gap-1 p-2 2xl:px-2.5 2xl:py-1.5 text-xs font-bold text-[#10285C] bg-[#F4F8FF] hover:bg-[#EAF4FF] border border-[#D2DEF2] rounded-xl transition">
-              <i data-lucide="sheet" class="w-3.5 h-3.5 text-emerald-600"></i>
-              <span class="hidden 2xl:inline">Sheet</span>
             </button>
             <button id="btnExportJson" type="button" title="Sao lưu dữ liệu (JSON)"
               class="p-2 text-[#3F5380] hover:text-[#1553D6] bg-[#F4F8FF] hover:bg-[#EAF4FF] border border-[#E6EEFB] rounded-xl transition">
@@ -1253,11 +1259,11 @@
           <!-- Mobile Tools Dropdown (< md) -->
           <div class="relative md:hidden">
             <button id="btnMobileTools" type="button" aria-label="Công cụ dữ liệu" aria-expanded="false"
-              class="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-bold text-[#10285C] bg-[#F4F8FF] hover:bg-[#EAF4FF] border border-[#D2DEF2] rounded-xl transition">
+              class="inline-flex items-center justify-center gap-1 h-9 px-2.5 text-xs font-bold text-[#10285C] bg-[#F4F8FF] hover:bg-[#EAF4FF] border border-[#D2DEF2] rounded-xl transition">
               <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#1F6FFF]"></i>
-              <span class="hidden xs:inline">Công cụ</span>
+              <span class="hidden sm:inline">Công cụ</span>
             </button>
-            <div id="mobileToolsMenu" class="hidden absolute right-0 mt-2 w-56 bg-white rounded-2xl border border-[#D2DEF2] shadow-xl p-1.5 z-50 space-y-1">
+            <div id="mobileToolsMenu" class="hidden absolute right-0 mt-2 w-60 max-w-[calc(100vw-20px)] bg-white rounded-2xl border border-[#D2DEF2] shadow-xl p-1.5 z-50 space-y-1">
               <button id="mBtnImportTranscript" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-bold text-emerald-700 bg-emerald-50/70 hover:bg-emerald-100 rounded-xl transition text-left">
                 <i data-lucide="file-up" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                 <span>Nhập bảng điểm (PDF/Word/HTML/Ảnh)</span>
@@ -1278,10 +1284,6 @@
                 <i data-lucide="file-text" class="w-4 h-4 text-[#1F6FFF] shrink-0"></i>
                 <span>Xuất báo cáo PDF</span>
               </button>
-              <button id="mBtnOpenSheet" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-bold text-[#10285C] hover:bg-[#EAF4FF] rounded-xl transition text-left">
-                <i data-lucide="sheet" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                <span>Liên kết Google Sheets</span>
-              </button>
               <button id="mBtnExportJson" type="button" class="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs font-bold text-[#10285C] hover:bg-[#EAF4FF] rounded-xl transition text-left">
                 <i data-lucide="download" class="w-4 h-4 text-[#3F5380] shrink-0"></i>
                 <span>Sao lưu JSON</span>
@@ -1301,13 +1303,13 @@
           <!-- Healing Ambient Audio Control (Toggle + Volume Popover) -->
           <div id="healingAudioControlWrap" class="relative flex items-center">
             <audio id="bgHealingAudio" loop preload="auto" class="hidden"></audio>
-            <button id="btnToggleHealingAudio" type="button" title="Bật / Tắt nhạc nền thư giãn (giữ hoặc bấm nút mũi tên để chỉnh âm lượng)"
-              class="relative p-2 text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-l-xl transition">
+            <button id="btnToggleHealingAudio" type="button" title="Bật / Tắt nhạc nền thư giãn (bấm mũi tên để chỉnh âm lượng)"
+              class="relative h-9 px-2 text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-l-xl transition flex items-center justify-center">
               <i id="healingAudioIcon" data-lucide="volume-2" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
               <span id="healingAudioDot" class="hidden absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
             </button>
             <button id="btnOpenAudioVolume" type="button" title="Điều chỉnh âm lượng nhạc nền" aria-label="Điều chỉnh âm lượng"
-              class="px-1.5 py-2 text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border-y border-r border-emerald-200 rounded-r-xl transition">
+              class="h-9 px-1.5 text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border-y border-r border-emerald-200 rounded-r-xl transition flex items-center justify-center">
               <i data-lucide="chevron-down" class="w-3 h-3"></i>
             </button>
             <div id="healingAudioPopover" class="hidden absolute right-0 top-full mt-2 w-60 bg-white rounded-2xl border border-[#D2DEF2] shadow-xl p-3.5 z-50 space-y-2.5">
@@ -1331,43 +1333,45 @@
           </div>
 
           <button id="btnOpenGuidedTour" type="button" title="Hướng dẫn sử dụng từng bước"
-            class="p-2 text-sky-600 hover:text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-xl transition">
+            class="hidden sm:inline-flex items-center justify-center h-9 w-9 text-sky-600 hover:text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-xl transition">
             <i data-lucide="help-circle" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
           </button>
           <button id="btnOpenUniverseOracle" type="button" title="Mở lại Thông điệp Vũ trụ hôm nay"
-            class="p-2 text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl transition">
+            class="hidden sm:inline-flex items-center justify-center h-9 w-9 text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-xl transition">
             <i data-lucide="sparkles" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
           </button>
           <button id="btnToggleTheme" type="button" title="Chuyển chế độ Sáng / Tối"
-            class="p-2 text-[#3F5380] hover:text-[#1553D6] bg-[#F4F8FF] hover:bg-[#EAF4FF] border border-[#E6EEFB] rounded-xl transition">
+            class="inline-flex items-center justify-center h-9 w-9 text-[#3F5380] hover:text-[#1553D6] bg-[#F4F8FF] hover:bg-[#EAF4FF] border border-[#E6EEFB] rounded-xl transition">
             <i data-lucide="moon" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
           </button>
           <button id="btnOpenAuthModal" type="button" title="Tài khoản &amp; Đồng bộ tiến trình"
-            class="inline-flex items-center gap-1.5 pl-1.5 pr-2.5 sm:pr-3 py-1 rounded-full bg-white hover:bg-[#EAF4FF] border border-[#B3D6FF] text-[#0A1A44] text-xs font-extrabold transition shadow-xs">
+            class="inline-flex items-center gap-1.5 p-1 sm:pl-1.5 sm:pr-3 rounded-full bg-white hover:bg-[#EAF4FF] border border-[#B3D6FF] text-[#0A1A44] text-xs font-extrabold transition shadow-xs">
             <span id="navAuthAvatar" class="relative w-7 h-7 rounded-full bg-gradient-to-br from-[#0B3DDB] to-[#1F6FFF] text-white flex items-center justify-center text-[11px] font-black shrink-0">
               <i data-lucide="user" class="w-3.5 h-3.5"></i>
               <span id="navAuthSyncDot" class="hidden absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white"></span>
             </span>
-            <span id="navAuthLabel" class="max-w-[84px] sm:max-w-[110px] truncate">Đăng nhập</span>
+            <span id="navAuthLabel" class="hidden sm:inline max-w-[110px] truncate">Đăng nhập</span>
           </button>
         </div>
       </div>
 
-      <!-- Mobile / Tablet Nav Row -->
-      <nav class="grid grid-cols-2 sm:flex lg:hidden items-center gap-1.5 pt-2 mt-2 border-t border-[#E6EEFB] no-scrollbar" aria-label="Điều hướng di động">
-        <button type="button" data-tab="transcript" class="tab-btn active whitespace-nowrap px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs uppercase tracking-wide flex items-center justify-center gap-1.5">
+      <!-- Mobile / Tablet Compact Single-Row Nav (< lg) -->
+      <nav class="grid grid-cols-4 lg:hidden items-stretch gap-1 sm:gap-1.5 pt-1.5 sm:pt-2 mt-1.5 sm:mt-2 border-t border-[#E6EEFB]" aria-label="Điều hướng di động">
+        <button type="button" data-tab="transcript" class="tab-btn active flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wide rounded-xl whitespace-nowrap">
           <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 shrink-0"></i>
           <span>Bảng điểm</span>
         </button>
-        <button type="button" data-tab="planner" class="tab-btn whitespace-nowrap px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs uppercase tracking-wide flex items-center justify-center gap-1.5">
+        <button type="button" data-tab="planner" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wide rounded-xl whitespace-nowrap">
           <i data-lucide="target" class="w-3.5 h-3.5 shrink-0"></i>
-          <span>Kế hoạch GPA</span>
+          <span class="sm:hidden">Kế hoạch</span>
+          <span class="hidden sm:inline">Kế hoạch GPA</span>
         </button>
-        <button type="button" data-tab="mcq" class="tab-btn whitespace-nowrap px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs uppercase tracking-wide flex items-center justify-center gap-1.5">
+        <button type="button" data-tab="mcq" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wide rounded-xl whitespace-nowrap">
           <i data-lucide="calculator" class="w-3.5 h-3.5 shrink-0"></i>
-          <span>Tính câu thi</span>
+          <span class="sm:hidden">Tính câu</span>
+          <span class="hidden sm:inline">Tính câu thi</span>
         </button>
-        <button type="button" data-tab="reference" class="tab-btn whitespace-nowrap px-2.5 sm:px-3.5 py-2 text-[11px] sm:text-xs uppercase tracking-wide flex items-center justify-center gap-1.5">
+        <button type="button" data-tab="reference" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wide rounded-xl whitespace-nowrap">
           <i data-lucide="book-open" class="w-3.5 h-3.5 shrink-0"></i>
           <span>Quy chế</span>
         </button>
@@ -2332,13 +2336,13 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: GÓC TÂM SỰ & LÁ THƯ CẢM XÚC ==================== -->
-  <div id="letterModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[4px] flex items-center justify-center p-3 sm:p-4">
-    <div id="letterModalCard" class="bg-white rounded-3xl border border-[#D2DEF2] shadow-2xl w-full max-w-xl max-h-[92dvh] flex flex-col overflow-hidden">
+  <!-- ==================== MODAL: GÓC TÂM SỰ & KHUNG CHAT CẢM XÚC (MOBILE + PC) ==================== -->
+  <div id="letterModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[4px] flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="letterModalCard" class="bg-white rounded-t-3xl sm:rounded-3xl border border-[#D2DEF2] shadow-2xl w-full sm:max-w-2xl h-[92dvh] sm:h-auto sm:max-h-[88dvh] flex flex-col overflow-hidden">
       <!-- Header -->
-      <div id="letterModalHeader" class="px-5 py-4 bg-gradient-to-r from-[#312E81] via-[#4F46E5] to-[#7C3AED] text-white flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-3 min-w-0">
-          <div id="letterModalIconWrap" class="w-12 h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center p-1 shrink-0">
+      <div id="letterModalHeader" class="px-4 py-3 sm:px-5 sm:py-4 bg-gradient-to-r from-[#312E81] via-[#4F46E5] to-[#7C3AED] text-white flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div id="letterModalIconWrap" class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center p-1 shrink-0">
             <img data-sticker="heart_hug" alt="Góc Tâm Sự" class="w-full h-full object-contain binmed-sticker" />
           </div>
           <div class="min-w-0">
@@ -2347,27 +2351,27 @@
           </div>
         </div>
         <button id="btnCloseLetterModal" type="button" aria-label="Đóng"
-          class="p-1.5 rounded-lg hover:bg-white/15 transition shrink-0">
+          class="p-2 rounded-xl hover:bg-white/15 transition shrink-0">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- Body -->
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1">
+      <!-- Scrollable Chat / Letter Stream -->
+      <div id="letterChatStream" class="p-3.5 sm:p-5 overflow-y-auto overscroll-contain space-y-3 sm:space-y-3.5 flex-1 min-h-0">
         <!-- Triggered Course Context Pill -->
         <div id="letterCourseContext" class="hidden px-3.5 py-2 rounded-xl bg-indigo-50 border border-indigo-200 text-xs font-semibold text-indigo-900 flex items-center justify-between gap-2">
           <span id="letterCourseContextText" class="truncate"></span>
           <span id="letterCourseContextGrade" class="grade-badge shrink-0"></span>
         </div>
 
-        <!-- Student's Latest Confiding Echo (shown after user shares thoughts) -->
-        <div id="letterConfideEcho" class="hidden px-3.5 py-2.5 rounded-xl bg-indigo-50/80 border border-indigo-200/80 text-xs text-indigo-900 space-y-0.5">
+        <!-- Student's Latest Confiding Echo (Right-aligned chat bubble) -->
+        <div id="letterConfideEcho" class="hidden ml-auto max-w-[92%] sm:max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tr-sm bg-indigo-50 border border-indigo-200/90 text-xs sm:text-[13px] text-indigo-950 space-y-0.5 shadow-xs">
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600">Tâm sự bạn vừa gửi</div>
           <p id="letterConfideEchoText" class="italic leading-relaxed"></p>
         </div>
 
         <!-- Grounded Straight-Talk Advice Box (Shown ONLY in Stranger Mode after confiding) -->
-        <div id="strangerTruthBox" class="hidden p-4 sm:p-5 rounded-2xl bg-slate-100/90 border border-slate-300/90 space-y-2 letter-fade-in">
+        <div id="strangerTruthBox" class="hidden p-3.5 sm:p-4 rounded-2xl bg-slate-100/90 border border-slate-300/90 space-y-1.5 letter-fade-in">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-800 text-white">
             <i data-lucide="compass" class="w-3 h-3"></i>
             <span>Nhìn thẳng vào vấn đề · Lời khuyên thiết thực</span>
@@ -2376,47 +2380,46 @@
         </div>
 
         <!-- Pure Letter Paper (Zero Source Attribution) -->
-        <div id="letterPaperBox" class="relative p-5 sm:p-6 rounded-2xl bg-[#FFFDF8] border border-amber-200/80 shadow-inner space-y-2.5">
+        <div id="letterPaperBox" class="relative p-4 sm:p-5 rounded-2xl bg-[#FFFDF8] border border-amber-200/80 shadow-inner space-y-2">
           <div id="letterTailoredBadge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800">
             <i data-lucide="sparkles" class="w-3 h-3"></i>
             <span>Lá thư hồi đáp tâm sự của bạn</span>
           </div>
-          <p id="letterBodyText" class="text-[14.5px] sm:text-[15px] text-slate-800 leading-7 whitespace-pre-line font-medium"></p>
+          <p id="letterBodyText" class="text-[14px] sm:text-[15px] text-slate-800 leading-relaxed sm:leading-7 whitespace-pre-line font-medium"></p>
         </div>
+      </div>
 
-        <!-- Interactive Confiding Box (Available for BOTH ≤ B and A) -->
-        <div id="letterConfideBox" class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <label for="letterConfideInput" id="letterConfideLabel" class="text-xs font-extrabold text-[#0A1A44] flex items-center gap-1.5">
-              <i data-lucide="message-circle-heart" class="w-4 h-4 text-indigo-600"></i>
-              <span>Tâm sự thêm để nhận lá thư phù hợp với cảm xúc của bạn</span>
-            </label>
-          </div>
-          <!-- Quick Emotion Chips -->
-          <div id="letterConfideChips" class="flex flex-wrap gap-1.5"></div>
-          <!-- Input + Send -->
-          <div class="flex flex-col sm:flex-row gap-2">
-            <textarea id="letterConfideInput" rows="2"
-              placeholder="Kể mình nghe điều bạn đang nghĩ trong lòng nhé..."
-              class="flex-1 px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none"></textarea>
-            <button id="btnSendConfide" type="button"
-              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] transition inline-flex items-center justify-center gap-1.5 shrink-0">
-              <i data-lucide="send" class="w-3.5 h-3.5"></i>
-              <span>Gửi tâm sự</span>
-            </button>
-          </div>
+      <!-- Docked Chat Composer (Always visible on both Mobile & PC) -->
+      <div id="letterConfideBox" class="px-3.5 sm:px-5 pt-2.5 pb-2.5 bg-slate-50/95 border-t border-slate-200 space-y-2 shrink-0">
+        <label for="letterConfideInput" id="letterConfideLabel" class="text-[11px] sm:text-xs font-extrabold text-[#0A1A44] flex items-center gap-1.5">
+          <i data-lucide="message-circle-heart" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-indigo-600 shrink-0"></i>
+          <span class="truncate">Tâm sự thêm để nhận lá thư phù hợp với cảm xúc của bạn</span>
+        </label>
+        <!-- Quick Emotion Chips: horizontal swipe on mobile, wrap on PC -->
+        <div id="letterConfideChips" class="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <!-- Inline Chat Input + Send Button -->
+        <div class="flex items-end gap-2">
+          <textarea id="letterConfideInput" rows="1"
+            placeholder="Kể mình nghe điều bạn đang nghĩ trong lòng nhé..."
+            class="flex-1 min-h-[40px] max-h-[96px] px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none leading-snug"></textarea>
+          <button id="btnSendConfide" type="button"
+            class="h-[40px] px-3.5 sm:px-4 rounded-xl text-xs sm:text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] transition inline-flex items-center justify-center gap-1.5 shrink-0">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Gửi tâm sự</span>
+          </button>
         </div>
       </div>
 
       <!-- Footer -->
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+      <div class="px-3.5 sm:px-5 py-2.5 sm:py-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2 shrink-0 pb-[max(0.65rem,env(safe-area-inset-bottom))]">
         <button id="btnShuffleLetter" type="button"
-          class="px-3.5 py-2 text-xs font-bold text-[#1553D6] bg-[#EAF4FF] hover:bg-[#D7E9FF] border border-[#B3D6FF] rounded-xl inline-flex items-center gap-1.5 transition">
+          class="px-3 sm:px-3.5 py-2 text-xs font-bold text-[#1553D6] bg-[#EAF4FF] hover:bg-[#D7E9FF] border border-[#B3D6FF] rounded-xl inline-flex items-center gap-1.5 transition shrink-0">
           <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
-          <span>Đọc lá thư ngẫu nhiên khác</span>
+          <span class="sm:hidden">Đổi thư khác</span>
+          <span class="hidden sm:inline">Đọc lá thư ngẫu nhiên khác</span>
         </button>
         <button id="btnAcknowledgeLetter" type="button"
-          class="binmed-btn-primary px-5 py-2 text-xs sm:text-sm">
+          class="binmed-btn-primary px-4 sm:px-5 py-2 text-xs sm:text-sm whitespace-nowrap">
           Tiếp tục cố gắng ✨
         </button>
       </div>
@@ -2568,7 +2571,7 @@
   </div>
 
   <!-- Toast Container -->
-  <div id="toastContainer" class="fixed bottom-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+  <div id="toastContainer" class="fixed bottom-4 sm:bottom-6 left-3 right-3 sm:left-auto sm:right-4 z-[60] space-y-2 pointer-events-none flex flex-col items-stretch sm:items-end"></div>
 
   <!-- Quick Inline Grade Popover -->
   <div id="quickGradePopover" class="hidden fixed z-50 bg-white rounded-2xl border border-[#B3D6FF] shadow-xl p-2 w-56 space-y-1.5">
@@ -2583,76 +2586,6 @@
       <button type="button" data-qg-score="4.8" class="py-1.5 rounded-xl text-xs font-extrabold grade-D hover:opacity-90 transition">D · 4.8</button>
       <button type="button" data-qg-score="3.0" class="py-1.5 rounded-xl text-xs font-extrabold grade-F hover:opacity-90 transition">F · 3.0</button>
       <button type="button" data-qg-score="CLEAR" class="py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Xóa</button>
-    </div>
-  </div>
-
-  <!-- Google Sheet Link & Sync Modal -->
-  <div id="sheetSyncModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-white/95 rounded-2xl border border-blue-100/90 shadow-2xl w-full max-w-lg max-h-[90dvh] overflow-y-auto">
-      <div class="px-5 py-3.5 bg-gradient-to-r from-[#0b1f44] to-[#1d4ed8] text-white flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i data-lucide="sheet" class="w-5 h-5"></i>
-          <h3 class="text-sm sm:text-base font-bold">Liên kết &amp; Đồng bộ Google Sheets</h3>
-        </div>
-        <button id="btnCloseSheetModal" type="button" class="p-1 rounded-lg hover:bg-white/15 transition">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <div class="p-5 space-y-4 text-xs sm:text-sm">
-        <!-- Linked URL -->
-        <div class="space-y-1.5">
-          <label for="sheetUrlInput" class="block text-xs font-bold text-slate-700">Đường dẫn Google Sheet của bạn</label>
-          <div class="flex gap-2">
-            <input id="sheetUrlInput" type="url" placeholder="https://docs.google.com/spreadsheets/d/..."
-              class="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <button id="btnSaveSheetUrl" type="button"
-              class="px-3 py-2 text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-xl transition shrink-0">Lưu link</button>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <a id="linkOpenGoogleSheet" href="https://docs.google.com/spreadsheets/d/185D1jmUZ68VToSPCzYt0vrJje9qhccpNzoYg0fObp5Q/edit?gid=1713842488#gid=1713842488"
-              target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition">
-              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              <span>Mở Google Sheet gốc</span>
-            </a>
-            <button id="btnPullFromPublicSheet" type="button"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#133470] bg-[#eff6ff] hover:bg-blue-100 border border-blue-200 rounded-lg transition">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-              <span>Đồng bộ từ Sheet công khai</span>
-            </button>
-          </div>
-          <p id="sheetSyncStatus" class="text-[11px] text-slate-500">Hỗ trợ đồng bộ trực tiếp nếu Sheet bật chế độ "Bất kỳ ai có đường liên kết đều có thể xem", hoặc nhập nhanh bằng file CSV bên dưới.</p>
-        </div>
-
-        <!-- Export to Google Sheet -->
-        <div class="pt-3 border-t border-slate-200 space-y-2">
-          <div class="text-xs font-bold text-slate-800">Đưa bảng điểm từ Web sang Google Sheets</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <button id="btnCopyTsvForSheet" type="button"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
-              <i data-lucide="clipboard-copy" class="w-4 h-4 text-emerald-700"></i>
-              <span>Sao chép dán thẳng vào Sheet</span>
-            </button>
-            <button id="btnExportCsvForSheet" type="button"
-              class="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-xl transition">
-              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-              <span>Tải file CSV (UTF-8)</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Import CSV from Google Sheet -->
-        <div class="pt-3 border-t border-slate-200 space-y-2">
-          <div class="text-xs font-bold text-slate-800">Nhập học phần từ file CSV xuất ra từ Google Sheets</div>
-          <label for="inputImportSheetCsv"
-            class="w-full flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-semibold text-emerald-800 bg-emerald-50/70 hover:bg-emerald-50 border border-dashed border-emerald-300 rounded-xl cursor-pointer transition">
-            <i data-lucide="upload-cloud" class="w-4 h-4"></i>
-            <span>Chọn file .CSV tải từ Google Sheets để cập nhật môn còn thiếu</span>
-          </label>
-          <input id="inputImportSheetCsv" type="file" accept=".csv,text/csv" class="hidden" />
-        </div>
-      </div>
     </div>
   </div>
 
@@ -3542,7 +3475,6 @@
           {"id": "c_YY1657", "semesterId": "sem_2930_2", "name": "[Nhóm 3] Thực tế chuyên ngành Sản (YY1657)", "credits": 5, "isCondition": false, "targetGrade": "A", "components": [{"name": "TP/TH", "weight": 30, "score": null, "isFinal": false}, {"name": "Thi KTHP", "weight": 70, "score": null, "isFinal": true}]},
           {"id": "c_YY1757", "semesterId": "sem_2930_2", "name": "[Nhóm 3] Thực tế chuyên ngành Nhi (YY1757)", "credits": 5, "isCondition": false, "targetGrade": "A", "components": [{"name": "TP/TH", "weight": 30, "score": null, "isFinal": false}, {"name": "Thi KTHP", "weight": 70, "score": null, "isFinal": true}]}
         ],
-        linkedSheetUrl: 'https://docs.google.com/spreadsheets/d/185D1jmUZ68VToSPCzYt0vrJje9qhccpNzoYg0fObp5Q/edit?gid=1713842488#gid=1713842488',
         graduationGoal: {
           targetGpa: 3.60,
           totalProgramCredits: 173,
@@ -6202,40 +6134,10 @@
           }
         });
         document.getElementById('mBtnExportPdf')?.addEventListener('click', () => { closeMobileTools(); exportFullReportPdf(); });
-        document.getElementById('mBtnOpenSheet')?.addEventListener('click', () => { closeMobileTools(); document.getElementById('btnOpenSheetModal')?.click(); });
         document.getElementById('mBtnExportJson')?.addEventListener('click', () => { closeMobileTools(); document.getElementById('btnExportJson')?.click(); });
         document.getElementById('mBtnImportJson')?.addEventListener('click', () => { closeMobileTools(); });
         document.getElementById('mBtnReset')?.addEventListener('click', () => { closeMobileTools(); document.getElementById('btnResetConfirm')?.click(); });
       }
-
-      // Google Sheets Link & Sync events
-      document.getElementById('btnOpenSheetModal').addEventListener('click', openSheetModal);
-      document.getElementById('btnCloseSheetModal').addEventListener('click', closeSheetModal);
-      document.getElementById('sheetSyncModal').addEventListener('click', (e) => {
-        if (e.target.id === 'sheetSyncModal') closeSheetModal();
-      });
-      document.getElementById('btnSaveSheetUrl').addEventListener('click', () => {
-        const url = (document.getElementById('sheetUrlInput').value || '').trim();
-        if (!url.startsWith('https://')) {
-          showToast('Vui lòng nhập đường dẫn https:// hợp lệ!', 'error');
-          return;
-        }
-        state.linkedSheetUrl = url;
-        saveState();
-        document.getElementById('linkOpenGoogleSheet').href = url;
-        showToast('Đã lưu liên kết Google Sheet!');
-      });
-      document.getElementById('btnPullFromPublicSheet').addEventListener('click', pullFromPublicGoogleSheet);
-      document.getElementById('btnCopyTsvForSheet').addEventListener('click', copyTsvForGoogleSheet);
-      document.getElementById('btnExportCsvForSheet').addEventListener('click', exportCsvForGoogleSheet);
-      document.getElementById('inputImportSheetCsv').addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => importCoursesFromSheetCsv(String(reader.result || ''));
-        reader.readAsText(file, 'UTF-8');
-        e.target.value = '';
-      });
 
       document.getElementById('btnResetConfirm').addEventListener('click', () => {
         openConfirmModal(
@@ -6704,211 +6606,6 @@
         `BINMED_BangDiem_${yyyy}${mm}${dd}_${hh}${mi}.pdf`,
         `BINMED GPA — In lúc ${timeFull} ngày ${dateSlash}`
       );
-    }
-
-    function getLinkedSheetUrl() {
-      return state.linkedSheetUrl || 'https://docs.google.com/spreadsheets/d/185D1jmUZ68VToSPCzYt0vrJje9qhccpNzoYg0fObp5Q/edit?gid=1713842488#gid=1713842488';
-    }
-
-    function openSheetModal() {
-      const url = getLinkedSheetUrl();
-      document.getElementById('sheetUrlInput').value = url;
-      document.getElementById('linkOpenGoogleSheet').href = url;
-      document.getElementById('sheetSyncModal').classList.remove('hidden');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function closeSheetModal() {
-      document.getElementById('sheetSyncModal').classList.add('hidden');
-    }
-
-    function buildExportRowsForSheet() {
-      const headers = ['Năm học', 'Học kỳ', 'Tên học phần', 'Tín chỉ', 'Môn ĐK', 'Tỷ lệ điểm', 'Điểm thành phần', 'Điểm hệ 10', 'Điểm chữ', 'Điểm hệ 4', 'Trạng thái'];
-      const rows = [headers];
-      state.semesters.forEach(sem => {
-        state.courses.filter(c => c.semesterId === sem.id).forEach(c => {
-          const r = calcCourseResult(c);
-          const compStr = c.components.map(x => `${x.name}(${x.weight}%): ${x.score !== null && x.score !== '' ? x.score : '-'}`).join('; ');
-          rows.push([
-            sem.year,
-            sem.name,
-            c.name,
-            String(c.credits),
-            c.isCondition ? 'Có' : 'Không',
-            r.ratioLabel,
-            compStr,
-            r.score10 !== null ? r.score10.toFixed(1) : '',
-            r.letter || '',
-            r.gpa4 !== null ? r.gpa4.toFixed(0) : '',
-            r.isComplete ? 'Đã hoàn thành' : 'Chưa thi'
-          ]);
-        });
-      });
-      return rows;
-    }
-
-    function exportCsvForGoogleSheet() {
-      const rows = buildExportRowsForSheet();
-      const csv = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\r\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ctump_bang_diem_sheet_${new Date().toISOString().slice(0, 10)}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('Đã tải file CSV (UTF-8) — bạn có thể nhập thẳng vào Google Sheets!');
-    }
-
-    function copyTsvForGoogleSheet() {
-      const rows = buildExportRowsForSheet();
-      const tsv = rows.map(r => r.map(c => String(c).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(tsv).then(() => {
-          showToast('Đã sao chép bảng điểm! Mở Google Sheet và nhấn Ctrl+V để dán.');
-        }).catch(() => fallbackCopyText(tsv));
-      } else {
-        fallbackCopyText(tsv);
-      }
-    }
-
-    function fallbackCopyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Đã sao chép bảng điểm! Mở Google Sheet và nhấn Ctrl+V để dán.');
-      } catch (e) {
-        showToast('Không thể sao chép tự động, vui lòng dùng nút Tải file CSV.', 'error');
-      }
-      ta.remove();
-    }
-
-    function parseCsvLines(text) {
-      const rows = [];
-      let row = [], cell = '', inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
-        if (inQuotes) {
-          if (ch === '"' && next === '"') { cell += '"'; i++; }
-          else if (ch === '"') inQuotes = false;
-          else cell += ch;
-        } else {
-          if (ch === '"') inQuotes = true;
-          else if (ch === ',') { row.push(cell.trim()); cell = ''; }
-          else if (ch === '\n' || ch === '\r') {
-            if (ch === '\r' && next === '\n') i++;
-            row.push(cell.trim());
-            if (row.some(x => x !== '')) rows.push(row);
-            row = []; cell = '';
-          } else cell += ch;
-        }
-      }
-      if (cell !== '' || row.length) { row.push(cell.trim()); rows.push(row); }
-      return rows;
-    }
-
-    function importCoursesFromSheetCsv(csvText) {
-      const rows = parseCsvLines(csvText);
-      const existingNames = new Set(state.courses.map(c => c.name.toLowerCase()));
-      let currentSemId = state.semesters.length ? state.semesters[state.semesters.length - 1].id : null;
-      let addedCount = 0;
-
-      rows.forEach(r => {
-        const col0 = (r[0] || '').trim();
-        const col1 = (r[1] || '').trim();
-        const col2 = (r[2] || '').trim();
-        const col5 = (r[5] || '').trim().toUpperCase();
-
-        // Detect CTUMP curriculum semester header: "HỌC KỲ X - NĂM Y"
-        const semMatch = col1.match(/HỌC KỲ\s*(\d+)\s*-\s*NĂM\s*(\d+)/i);
-        if (semMatch) {
-          const hk = parseInt(semMatch[1], 10);
-          const yrIdx = parseInt(semMatch[2], 10);
-          const startYear = 2023 + yrIdx;
-          const yrLabel = `${startYear} - ${startYear + 1}`;
-          const semLabel = `Học kỳ ${hk}`;
-          let found = state.semesters.find(s => s.year === yrLabel && s.name.startsWith(semLabel));
-          if (!found) {
-            found = { id: uid(), year: yrLabel, name: semLabel };
-            state.semesters.push(found);
-          }
-          currentSemId = found.id;
-          return;
-        }
-
-        // Detect course row: col0 = course code (e.g. YY0301), col1 = course name, col2 = credits
-        if (/^[A-Z]{2,4}\d{3,6}$/i.test(col0) && col1 && !col1.startsWith('Tổng')) {
-          if (col5 === 'TRUE') return; // already completed
-          const fullName = `${col1} (${col0})`;
-          const alreadyExists = [...existingNames].some(n => n.includes(col0.toLowerCase()) || n === fullName.toLowerCase());
-          if (alreadyExists || !currentSemId) return;
-          const tc = Math.max(1, parseInt(col2, 10) || 1);
-          const isPrac = col1.startsWith('TT.') || col1.includes('Thực tế') || col1.includes('Thực tập');
-          state.courses.push({
-            id: 'c_' + col0 + '_' + uid().slice(-3),
-            semesterId: currentSemId,
-            name: fullName,
-            credits: tc,
-            isCondition: false,
-            targetGrade: 'A',
-            components: isPrac
-              ? [{ name: 'TP/TH', weight: 30, score: null, isFinal: false }, { name: 'Thi KTHP', weight: 70, score: null, isFinal: true }]
-              : [{ name: 'Chuyên cần', weight: 10, score: null, isFinal: false }, { name: 'TP/TH', weight: 20, score: null, isFinal: false }, { name: 'Thi KTHP', weight: 70, score: null, isFinal: true }]
-          });
-          existingNames.add(fullName.toLowerCase());
-          addedCount++;
-        }
-      });
-
-      if (addedCount > 0) {
-        saveState();
-        renderAll();
-        showToast(`Đã nhập thêm ${addedCount} học phần mới từ Google Sheet!`);
-      } else {
-        showToast('Tất cả học phần chưa học trong Sheet đã có sẵn trên web!', 'info');
-      }
-      return addedCount;
-    }
-
-    async function pullFromPublicGoogleSheet() {
-      const url = (document.getElementById('sheetUrlInput').value || '').trim();
-      const statusEl = document.getElementById('sheetSyncStatus');
-      const idMatch = url.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
-      if (!idMatch) {
-        statusEl.textContent = 'Đường dẫn Google Sheet không hợp lệ.';
-        statusEl.className = 'text-[11px] text-rose-600 font-semibold';
-        return;
-      }
-      const sheetId = idMatch[1];
-      const gidMatch = url.match(/[?&#]gid=(\d+)/);
-      const gid = gidMatch ? gidMatch[1] : '0';
-      const exportUrl = `https://docs.google.com/spreadsheets/d/${sheetId}/export?format=csv&gid=${gid}`;
-      statusEl.textContent = 'Đang kết nối tải dữ liệu CSV từ Google Sheets...';
-      statusEl.className = 'text-[11px] text-blue-700 font-semibold';
-
-      try {
-        const res = await fetch(exportUrl);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const text = await res.text();
-        if (text.trim().startsWith('<!DOCTYPE') || text.includes('accounts.google.com')) {
-          throw new Error('Sheet đang ở chế độ riêng tư');
-        }
-        const added = importCoursesFromSheetCsv(text);
-        statusEl.textContent = added > 0
-          ? `Đồng bộ thành công! Đã thêm ${added} học phần mới.`
-          : 'Đồng bộ hoàn tất — bảng điểm của bạn đã đủ các học phần từ Sheet này.';
-        statusEl.className = 'text-[11px] text-emerald-700 font-semibold';
-      } catch (err) {
-        statusEl.textContent = 'Sheet đang ở chế độ riêng tư hoặc bị chặn truy cập trực tiếp. Hãy mở Sheet → Tệp → Tải xuống → CSV rồi chọn ở khung bên dưới.';
-        statusEl.className = 'text-[11px] text-amber-700 font-semibold';
-      }
     }
 
     // ==================== ACCOUNT & CLOUD SYNC SYSTEM ====================
@@ -8937,7 +8634,10 @@
     function normalizeCourseKey(name) {
       return normalizeViPlain(name)
         .replace(/\([a-z0-9_-]+\)/g, ' ')
+        .replace(/\blt\s*\.?\s*/g, 'lt ')
+        .replace(/\btt\s*\.?\s*/g, 'tt ')
         .replace(/[^a-z0-9]+/g, ' ')
+        .replace(/\s+/g, ' ')
         .trim();
     }
 
@@ -8948,66 +8648,276 @@
 
     function findMatchingExistingCourse(code, name) {
       if (!state || !Array.isArray(state.courses)) return null;
-      if (code) {
-        const byCode = state.courses.find((c) => c.name.toUpperCase().includes(code.toUpperCase()) || (c.id && c.id.toUpperCase().includes(code.toUpperCase())));
+      const upperCode = code ? code.toUpperCase() : '';
+      if (upperCode) {
+        const byCode = state.courses.find((c) => {
+          const cCode = extractCourseCode(c.name || '');
+          return cCode === upperCode || (c.id && c.id.toUpperCase() === upperCode);
+        });
         if (byCode) return byCode;
       }
       const normTarget = normalizeCourseKey(name);
-      if (!normTarget || normTarget.length < 3) return null;
+      if (!normTarget || normTarget.length < 2) return null;
       return state.courses.find((c) => {
+        const cCode = extractCourseCode(c.name || '');
+        // If both have explicit course codes and they differ, they are definitely different courses
+        if (upperCode && cCode && cCode !== upperCode) return false;
         const normC = normalizeCourseKey(c.name);
-        return normC === normTarget || (normC.length > 5 && normTarget.length > 5 && (normC.includes(normTarget) || normTarget.includes(normC)));
+        return normC === normTarget;
       }) || null;
+    }
+
+    function parseSemesterHeading(text) {
+      const raw = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!raw || raw.length > 90) return null;
+      const norm = normalizeViPlain(raw);
+      if (norm.includes('mon hoc duoc mien') || norm.includes('hoc phan duoc mien')) {
+        return { isExempt: true, year: '', semNum: 0, label: 'Môn được miễn' };
+      }
+      const yearM = raw.match(/(20\d{2})\s*[-–]\s*(20\d{2})/);
+      const semM = norm.match(/(?:hoc\s*ky|hk)\s*([1-4])/);
+      if (yearM && semM) {
+        const year = `${yearM[1]}-${yearM[2]}`;
+        const semNum = parseInt(semM[1], 10);
+        return { isExempt: false, year, semNum, label: `HK${semNum} (${year})` };
+      }
+      if (semM && norm.length < 40 && !norm.includes('trung binh') && !norm.includes('ren luyen') && !norm.includes('xep loai')) {
+        const semNum = parseInt(semM[1], 10);
+        return { isExempt: false, year: '', semNum, label: `HK${semNum}` };
+      }
+      return null;
+    }
+
+    function expandTableHeaderGrid(rows, startIdx) {
+      // Expand multi-row headers (colspan + rowspan) starting at startIdx
+      const grid = [];
+      let maxCols = 0;
+      let headerRowCount = 1;
+      const firstCells = Array.from(rows[startIdx].querySelectorAll('th, td'));
+      const maxRowSpan = firstCells.reduce((m, c) => Math.max(m, parseInt(c.getAttribute('rowspan') || '1', 10) || 1), 1);
+      headerRowCount = Math.min(maxRowSpan, rows.length - startIdx, 4);
+
+      for (let r = 0; r < headerRowCount; r++) {
+        if (!grid[r]) grid[r] = [];
+        const tr = rows[startIdx + r];
+        const cells = Array.from(tr.querySelectorAll('th, td'));
+        let col = 0;
+        for (const cell of cells) {
+          while (grid[r][col] !== undefined) col++;
+          const cs = Math.max(1, parseInt(cell.getAttribute('colspan') || '1', 10) || 1);
+          const rs = Math.max(1, parseInt(cell.getAttribute('rowspan') || '1', 10) || 1);
+          const txt = cell.textContent.replace(/\s+/g, ' ').trim();
+          for (let dr = 0; dr < rs && r + dr < headerRowCount; dr++) {
+            if (!grid[r + dr]) grid[r + dr] = [];
+            for (let dc = 0; dc < cs; dc++) {
+              grid[r + dr][col + dc] = txt;
+            }
+          }
+          col += cs;
+          if (col > maxCols) maxCols = col;
+        }
+      }
+
+      const combined = [];
+      for (let c = 0; c < maxCols; c++) {
+        const parts = [];
+        for (let r = 0; r < headerRowCount; r++) {
+          const v = (grid[r] && grid[r][c]) ? grid[r][c].trim() : '';
+          if (v && !parts.includes(v)) parts.push(v);
+        }
+        combined.push(parts.join(' ').trim());
+      }
+      return { headers: combined, headerRowCount };
+    }
+
+    function expandRowCells(tr) {
+      const out = [];
+      const cells = Array.from(tr.querySelectorAll('th, td'));
+      for (const cell of cells) {
+        const cs = Math.max(1, parseInt(cell.getAttribute('colspan') || '1', 10) || 1);
+        const txt = cell.textContent.replace(/\s+/g, ' ').trim();
+        out.push(txt);
+        for (let i = 1; i < cs; i++) out.push('');
+      }
+      return out;
     }
 
     function parseRowsFromHtmlDoc(doc) {
       const results = [];
+      const seenKeys = new Set();
       const tables = Array.from(doc.querySelectorAll('table'));
+
       for (const table of tables) {
         const rows = Array.from(table.querySelectorAll('tr'));
         if (rows.length < 2) continue;
 
         let colMap = null;
-        for (const tr of rows) {
-          const cells = Array.from(tr.querySelectorAll('th, td')).map((c) => c.textContent.replace(/\s+/g, ' ').trim());
-          if (cells.length < 3) continue;
-          const normCells = cells.map((c) => normalizeViPlain(c));
+        let currentSem = null;
 
-          // Detect header row
-          const hasNameHdr = normCells.some((c) => c.includes('ten hoc phan') || c.includes('ten mon') || c === 'mon hoc' || c === 'hoc phan');
-          const hasScoreHdr = normCells.some((c) => c.includes('chuyen can') || c.includes('thanh phan') || c.includes('giua ky') || c.includes('ket thuc') || c.includes('thi') || c.includes('diem') || c === 'cc' || c === 'ck' || c === 'gk');
-          if (hasNameHdr || (hasScoreHdr && cells.length >= 4)) {
+        for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+          const tr = rows[rIdx];
+          const rawCells = Array.from(tr.querySelectorAll('th, td')).map((c) => c.textContent.replace(/\s+/g, ' ').trim());
+          if (!rawCells.length) continue;
+
+          const nonEmpty = rawCells.filter(Boolean);
+          if (!nonEmpty.length) continue;
+
+          // 1. Check semester or exempted group heading row (e.g. "[2024-2025] Học kỳ 1", "Môn học được miễn")
+          if (nonEmpty.length <= 2) {
+            const semInfo = parseSemesterHeading(nonEmpty[0]);
+            if (semInfo) {
+              currentSem = semInfo;
+              continue;
+            }
+          }
+
+          const normRawCells = rawCells.map((c) => normalizeViPlain(c));
+          const joinedNorm = normRawCells.join(' ');
+
+          // Skip summary / footer rows (never treat them as header or course rows!)
+          if (
+            joinedNorm.includes('diem trung binh') ||
+            joinedNorm.includes('tong so tin chi') ||
+            joinedNorm.includes('diem ren luyen') ||
+            joinedNorm.includes('xep loai hoc luc') ||
+            joinedNorm.includes('tong cong')
+          ) {
+            continue;
+          }
+
+          // 2. Detect table header row (strictly requires course-name column header so data/summary rows never wipe colMap)
+          const hasNameHdr = normRawCells.some((c) =>
+            c.includes('ten hoc phan') || c.includes('ten mon') || c === 'mon hoc' || c === 'hoc phan'
+          );
+          if (hasNameHdr && rawCells.length >= 4) {
+            const { headers, headerRowCount } = expandTableHeaderGrid(rows, rIdx);
+            const normHdrs = headers.map((h) => normalizeViPlain(h));
+
+            const codeIdx = normHdrs.findIndex((c) => c.includes('ma lop') || c.includes('ma hp') || c.includes('ma hoc phan') || c.includes('ma mon') || c === 'ma');
+            const nameIdx = normHdrs.findIndex((c) => c.includes('ten mon') || c.includes('ten hoc phan') || c === 'hoc phan' || c === 'mon hoc');
+            const creditsIdx = normHdrs.findIndex((c) => c.includes('tin chi') || c === 'tc' || c === 'stc' || c === 'so tc');
+            const ccIdx = normHdrs.findIndex((c) => c.includes('chuyen can') || c === 'cc' || c.includes('diem cc'));
+
+            const tpCols = [];
+            const ckCols = [];
+            normHdrs.forEach((c, idx) => {
+              if (idx === codeIdx || idx === nameIdx || idx === creditsIdx || idx === ccIdx) return;
+              if (c.includes('tp/th') || c.includes('thanh phan') || c.includes('giua ky') || c.includes('kiem tra') || c.includes('qua trinh') || c.includes('thuc hanh') || c === 'tp' || c === 'gk' || c === 'qt') {
+                tpCols.push(idx);
+              } else if (
+                !c.includes('thi kn') &&
+                !c.includes('ky nang') &&
+                !c.includes('duoc du thi') &&
+                !c.includes('vang thi') &&
+                (c.includes('thi kt') || c.includes('ket thuc') || c.includes('cuoi ky') || c.includes('diem thi') || c === 'thi' || c === 'ck' || c === 'kthp')
+              ) {
+                ckCols.push(idx);
+              }
+            });
+
+            const totalIdx = normHdrs.findIndex((c) => c.includes('diem hoc phan') || c.includes('tong ket') || c.includes('diem tk') || c.includes('he 10') || c === 'tk' || c === 'dtb');
+            const letterIdx = normHdrs.findIndex((c) => c.includes('diem chu'));
+
             colMap = {
-              code: normCells.findIndex((c) => c.includes('ma hp') || c.includes('ma mon') || c === 'ma'),
-              name: normCells.findIndex((c) => c.includes('ten hoc phan') || c.includes('ten mon') || c === 'hoc phan' || c === 'mon hoc'),
-              credits: normCells.findIndex((c) => c.includes('tin chi') || c === 'tc' || c === 'stc' || c === 'so tc'),
-              cc: normCells.findIndex((c) => c.includes('chuyen can') || c === 'cc' || c.includes('diem cc')),
-              tp: normCells.findIndex((c) => c.includes('thanh phan') || c.includes('giua ky') || c.includes('kiem tra') || c.includes('qua trinh') || c.includes('thuc hanh') || c === 'tp' || c === 'gk' || c === 'kt' || c === 'qt' || c === 'tp/th'),
-              ck: normCells.findIndex((c) => c.includes('ket thuc') || c.includes('cuoi ky') || c.includes('diem thi') || c === 'thi' || c === 'ck' || c === 'kthp' || c === 'thi kthp'),
-              total: normCells.findIndex((c) => c.includes('tong ket') || c.includes('diem tk') || c.includes('he 10') || c === 'tk' || c === 'dtb')
+              code: codeIdx,
+              name: nameIdx,
+              credits: creditsIdx,
+              cc: ccIdx,
+              tpCols,
+              ckCols,
+              total: totalIdx,
+              letter: letterIdx
             };
+            rIdx += (headerRowCount - 1);
             continue;
           }
 
           if (!colMap) continue;
+
+          // Expand row cells with colspan so column indices match expanded header grid 1-to-1
+          const cells = expandRowCells(tr);
+          if (cells.length < 3) continue;
+
           const nameIdx = colMap.name >= 0 ? colMap.name : (colMap.code >= 0 ? colMap.code + 1 : 1);
-          const rawName = cells[nameIdx] || '';
+          const rawName = (cells[nameIdx] || '').trim();
           if (!rawName || rawName.length < 2 || /^\d+$/.test(rawName)) continue;
-          const normRaw = normalizeViPlain(rawName);
-          if (normRaw.includes('tong cong') || normRaw.includes('trung binh') || normRaw.includes('hoc ky')) continue;
+          const normName = normalizeViPlain(rawName);
+          if (
+            normName.includes('tong cong') ||
+            normName.includes('trung binh') ||
+            normName.includes('ten mon') ||
+            normName.includes('ten hoc phan') ||
+            normName.startsWith('hoc ky')
+          ) continue;
 
           const code = (colMap.code >= 0 ? extractCourseCode(cells[colMap.code]) : '') || extractCourseCode(rawName);
-          const creditsVal = colMap.credits >= 0 ? parseInt(cells[colMap.credits], 10) : NaN;
-          const credits = (!isNaN(creditsVal) && creditsVal >= 1 && creditsVal <= 15) ? creditsVal : 2;
-          const cc = colMap.cc >= 0 ? parseNumScore(cells[colMap.cc]) : null;
-          const tp = colMap.tp >= 0 ? parseNumScore(cells[colMap.tp]) : null;
-          const ck = colMap.ck >= 0 ? parseNumScore(cells[colMap.ck]) : null;
-          const total = colMap.total >= 0 ? parseNumScore(cells[colMap.total]) : null;
+          const rawCreditsStr = colMap.credits >= 0 ? String(cells[colMap.credits] || '').trim().replace(',', '.') : '';
+          const parsedCredits = rawCreditsStr !== '' ? parseFloat(rawCreditsStr) : NaN;
+          const credits = (!isNaN(parsedCredits) && parsedCredits >= 0 && parsedCredits <= 20) ? Math.round(parsedCredits) : 2;
 
-          if (cc === null && tp === null && ck === null && total === null) continue;
+          // Prefer exact CTUMP <td title="..."> cell attributes when present (immune to column shifts)
+          const trCells = Array.from(tr.querySelectorAll('th, td'));
+          const titledMap = {};
+          let hasCtumpTitledScores = false;
+          for (const el of trCells) {
+            const tAttr = (el.getAttribute('title') || '').trim();
+            if (!tAttr) continue;
+            if (/^Diem(ChuyenCan|HeSo|Thi\d+|TongKet|TinChi|Chu)/i.test(tAttr)) {
+              hasCtumpTitledScores = true;
+            }
+            titledMap[tAttr] = el.textContent.replace(/\s+/g, ' ').trim();
+          }
+
+          let cc = null;
+          let tp = null;
+          let ck = null;
+          let total = null;
+
+          if (hasCtumpTitledScores) {
+            cc = parseNumScore(titledMap.DiemChuyenCan1);
+            const tpTitled = Object.keys(titledMap)
+              .filter((k) => /^DiemHeSo1\d*$/i.test(k))
+              .map((k) => parseNumScore(titledMap[k]))
+              .filter((v) => v !== null);
+            tp = tpTitled.length
+              ? Math.round((tpTitled.reduce((a, b) => a + b, 0) / tpTitled.length) * 100) / 100
+              : null;
+            // Strictly match DiemThi1 / DiemThi2 (exclude DiemThiKN1 / DiemThiKN2 skill sub-scores)
+            const ckTitled = Object.keys(titledMap)
+              .filter((k) => /^DiemThi\d+$/i.test(k))
+              .map((k) => parseNumScore(titledMap[k]))
+              .filter((v) => v !== null);
+            ck = ckTitled.length ? Math.max(...ckTitled) : null;
+            total = parseNumScore(titledMap.DiemTongKet);
+          } else {
+            cc = colMap.cc >= 0 ? parseNumScore(cells[colMap.cc]) : null;
+
+            // TP/TH: collect all non-null TP columns (e.g. Cột 1, Cột 2); average if multiple
+            const tpVals = (colMap.tpCols || []).map((idx) => parseNumScore(cells[idx])).filter((v) => v !== null);
+            tp = tpVals.length
+              ? Math.round((tpVals.reduce((a, b) => a + b, 0) / tpVals.length) * 100) / 100
+              : null;
+
+            // Thi KT: collect Lần 1 / Lần 2; pick highest non-null score
+            const ckVals = (colMap.ckCols || []).map((idx) => parseNumScore(cells[idx])).filter((v) => v !== null);
+            ck = ckVals.length ? Math.max(...ckVals) : null;
+
+            total = colMap.total >= 0 ? parseNumScore(cells[colMap.total]) : null;
+          }
+          const isExempt = Boolean(currentSem && currentSem.isExempt);
+
+          // Deduplicate repeated rows (e.g. duplicated "Môn học được miễn" section in CTUMP portal)
+          const dedupKey = isExempt
+            ? `exempt:${normalizeCourseKey(rawName)}`
+            : (code ? `code:${code}:${currentSem ? currentSem.label : ''}` : `name:${normalizeCourseKey(rawName)}:${currentSem ? currentSem.label : ''}`);
+          if (seenKeys.has(dedupKey)) continue;
+          seenKeys.add(dedupKey);
+
           const existing = findMatchingExistingCourse(code, rawName);
+          const isCondition = /giao duc the chat|giao duc quoc phong|quoc phong - an ninh/i.test(normName);
+
           results.push({
-            selected: true,
+            selected: !isExempt && credits > 0,
             code,
             name: code && !rawName.includes(code) ? `${rawName} (${code})` : rawName,
             credits: existing ? existing.credits : credits,
@@ -9015,6 +8925,11 @@
             tp,
             ck: ck !== null ? ck : (cc === null && tp === null ? total : null),
             total,
+            semYear: currentSem && !currentSem.isExempt ? currentSem.year : '',
+            semNum: currentSem && !currentSem.isExempt ? currentSem.semNum : 0,
+            semLabel: currentSem ? currentSem.label : '',
+            isExempt,
+            isCondition,
             existingId: existing ? existing.id : null,
             existingName: existing ? existing.name : null
           });
@@ -9249,6 +9164,8 @@
       }
 
       renderImportPreviewTable();
+      const inp = document.getElementById('inputTranscriptFile');
+      if (inp) inp.value = '';
       showToast(`Đã quét ${files.length} tệp và lọc được ${newFoundTotal} lượt học phần (tổng ${parsedImportRows.length} môn sẵn sàng điền)!`);
     }
 
@@ -9265,13 +9182,16 @@
       if (countEl) countEl.textContent = String(parsedImportRows.length);
       if (hintEl) hintEl.textContent = `(${updateCount} cập nhật môn sẵn có · ${newCount} thêm mới)`;
 
-      const fmt = (v) => (v !== null && v !== undefined ? Number(v).toFixed(1) : '—');
+      const fmt = (v) => { if (v === null || v === undefined) return '—'; const n = Number(v); return Math.abs(Math.round(n * 100) - Math.round(n * 10) * 10) > 0 ? n.toFixed(2) : n.toFixed(1); };
       tbody.innerHTML = parsedImportRows.map((r, i) => `
         <tr class="hover:bg-slate-50/80">
           <td class="p-2 text-center">
             <input type="checkbox" data-import-idx="${i}" ${r.selected ? 'checked' : ''} class="import-row-chk w-3.5 h-3.5 rounded text-emerald-600 cursor-pointer" />
           </td>
-          <td class="p-2 font-semibold text-[#0A1A44]">${escapeHtml(r.existingName || r.name)}</td>
+          <td class="p-2 font-semibold text-[#0A1A44]">
+            <div>${escapeHtml(r.existingName || r.name)}</div>
+            ${r.semLabel ? `<div class="text-[10px] font-semibold ${r.isExempt ? 'text-amber-600' : 'text-slate-400'}">${escapeHtml(r.semLabel)}${r.credits === 0 ? ' · 0 TC' : ''}</div>` : ''}
+          </td>
           <td class="p-2 text-center font-bold">${r.credits}</td>
           <td class="p-2 text-center tabular-nums">${fmt(r.cc)}</td>
           <td class="p-2 text-center tabular-nums">${fmt(r.tp)}</td>
@@ -9288,13 +9208,84 @@
       if (confirmBtn) confirmBtn.disabled = !parsedImportRows.some((r) => r.selected);
     }
 
+    function resolveOrCreateImportedSemester(semYear, semNum, fallbackSemId) {
+      if (semYear && semNum) {
+        const normTargetYear = String(semYear).replace(/\s+/g, '');
+        const yStartM = normTargetYear.match(/^(\d{4})/);
+        const targetYearStart = yStartM ? parseInt(yStartM[1], 10) : null;
+        const found = state.semesters.find((s) => {
+          const p = parseYearAndSem(s);
+          if (!p) return false;
+          return targetYearStart !== null && p.yearStart === targetYearStart && p.semNum === semNum;
+        });
+        if (found) return found.id;
+        const spacedYear = normTargetYear.replace(/^(\d{4})-(\d{4})$/, '$1 - $2');
+        const shortY = normTargetYear.replace(/^20(\d{2})-20(\d{2})$/, '$1$2');
+        const newId = `sem_${shortY}_${semNum}_${uid().slice(-4)}`;
+        state.semesters.push({ id: newId, year: spacedYear, name: `Học kỳ ${semNum}` });
+        return newId;
+      }
+      return fallbackSemId;
+    }
+
+    function inferBestWeightsForRow(row, wCC, wTP) {
+      const defCC = wCC > 0 ? wCC : 10;
+      const defTP = wTP > 0 ? wTP : 20;
+      const defCK = Math.max(10, 100 - defCC - defTP);
+      if (row.cc !== null && row.tp !== null && row.ck !== null && row.total !== null) {
+        const candidates = [
+          [10, 20, 70],
+          [10, 30, 60],
+          [10, 40, 50],
+          [20, 20, 60],
+          [10, 10, 80],
+          [15, 15, 70],
+          [15, 25, 60],
+          [defCC, defTP, defCK]
+        ];
+        let best = [defCC, defTP, defCK];
+        let bestErr = 999;
+        for (const [a, b, c] of candidates) {
+          const est = round1((a * round1(row.cc) + b * round1(row.tp) + c * round1(row.ck)) / 100);
+          const err = Math.abs(est - row.total);
+          if (err < bestErr) {
+            bestErr = err;
+            best = [a, b, c];
+          }
+        }
+        return best;
+      }
+      if (row.cc === null && row.tp !== null && row.ck !== null && row.total !== null) {
+        const candidates = [
+          [0, 30, 70],
+          [0, 40, 60],
+          [0, 20, 80],
+          [0, 50, 50],
+          [0, 35, 65],
+          [0, 25, 75]
+        ];
+        let best = [0, 30, 70];
+        let bestErr = 999;
+        for (const [a, b, c] of candidates) {
+          const est = round1((b * round1(row.tp) + c * round1(row.ck)) / 100);
+          const err = Math.abs(est - row.total);
+          if (err < bestErr) {
+            bestErr = err;
+            best = [a, b, c];
+          }
+        }
+        return best;
+      }
+      return [defCC, defTP, defCK];
+    }
+
     function applyImportedTranscriptRows() {
       const selectedRows = parsedImportRows.filter((r) => r.selected);
       if (!selectedRows.length) return;
 
       const targetSemId = document.getElementById('importTargetSemester')?.value || (state.semesters[0] ? state.semesters[0].id : 'sem_2425_1');
       const preset = document.getElementById('importWeightPreset')?.value || '10-20-70';
-      const [wCC, wTP, wCK] = preset.split('-').map((n) => parseInt(n, 10));
+      const [wCC, wTP] = preset.split('-').map((n) => parseInt(n, 10));
 
       let updated = 0;
       let added = 0;
@@ -9303,43 +9294,80 @@
         if (row.existingId) {
           const course = state.courses.find((c) => c.id === row.existingId);
           if (course && Array.isArray(course.components)) {
-            for (const comp of course.components) {
-              const cn = normalizeViPlain(comp.name);
-              if (row.cc !== null && (cn.includes('chuyen can') || cn === 'cc')) comp.score = row.cc;
-              else if (row.tp !== null && (cn.includes('tp') || cn.includes('th') || cn.includes('giua') || cn.includes('kiem tra') || cn.includes('qua trinh'))) comp.score = row.tp;
-              else if (row.ck !== null && (comp.isFinal || cn.includes('thi') || cn.includes('ket thuc') || cn.includes('cuoi'))) comp.score = row.ck;
+            const hasAnyScore = row.cc !== null || row.tp !== null || row.ck !== null || row.total !== null;
+            if (hasAnyScore) {
+              // Always classify Final exam FIRST so 'thi kthp' never accidentally matches 'th' (thuc hanh)!
+              for (const comp of course.components) {
+                const cn = normalizeViPlain(comp.name);
+                const isFinalComp = Boolean(comp.isFinal) || cn.includes('thi') || cn.includes('ket thuc') || cn.includes('cuoi ky') || cn === 'ck' || cn === 'kthp';
+                const isCcComp = !isFinalComp && (cn.includes('chuyen can') || cn === 'cc');
+                const isTpComp = !isFinalComp && !isCcComp && (cn.includes('tp') || cn === 'th' || cn.includes('thuc hanh') || cn.includes('thanh phan') || cn.includes('giua') || cn.includes('kiem tra') || cn.includes('qua trinh') || cn === 'gk' || cn === 'qt');
+
+                if (isFinalComp) {
+                  if (row.ck !== null) comp.score = row.ck;
+                  else if (row.cc === null && row.tp === null && row.total !== null) comp.score = row.total;
+                } else if (isCcComp) {
+                  if (row.cc !== null) comp.score = row.cc;
+                } else if (isTpComp) {
+                  if (row.tp !== null) comp.score = row.tp;
+                }
+              }
+
+              // If official total is present and current weights don't reproduce it, adjust weights cleanly
+              if (row.total !== null) {
+                const calcNow = calcCourseResult(course);
+                if (calcNow.score10 === null || Math.abs(calcNow.score10 - row.total) > 0.05) {
+                  const [cW, tW, fW] = inferBestWeightsForRow(row, wCC, wTP);
+                  if (row.cc !== null && row.tp !== null && row.ck !== null) {
+                    course.components = [
+                      { name: 'Chuyên cần', weight: cW, score: row.cc, isFinal: false },
+                      { name: 'TP/TH', weight: tW, score: row.tp, isFinal: false },
+                      { name: 'Thi KTHP', weight: fW, score: row.ck, isFinal: true }
+                    ];
+                  } else if (row.cc === null && row.tp !== null && row.ck !== null) {
+                    course.components = [
+                      { name: 'TP/TH', weight: tW, score: row.tp, isFinal: false },
+                      { name: 'Thi KTHP', weight: fW, score: row.ck, isFinal: true }
+                    ];
+                  }
+                }
+              }
             }
             updated++;
             continue;
           }
         }
 
-        // Build components cleanly from detected CC / TP / CK
+        const semId = resolveOrCreateImportedSemester(row.semYear, row.semNum, targetSemId);
+        const [cW, tW, fW] = inferBestWeightsForRow(row, wCC, wTP);
+
         const comps = [];
-        if (row.cc !== null && row.tp !== null && row.ck !== null) {
-          const cW = wCC > 0 ? wCC : 10;
-          const tW = wTP > 0 ? wTP : 20;
-          const fW = Math.max(10, 100 - cW - tW);
+        if (row.cc !== null && row.tp !== null) {
           comps.push({ name: 'Chuyên cần', weight: cW, score: row.cc, isFinal: false });
           comps.push({ name: 'TP/TH', weight: tW, score: row.tp, isFinal: false });
           comps.push({ name: 'Thi KTHP', weight: fW, score: row.ck, isFinal: true });
-        } else if (row.tp !== null && row.ck !== null) {
-          comps.push({ name: 'TP/TH', weight: 30, score: row.tp, isFinal: false });
-          comps.push({ name: 'Thi KTHP', weight: 70, score: row.ck, isFinal: true });
-        } else if (row.cc !== null && row.ck !== null) {
-          comps.push({ name: 'Chuyên cần', weight: 10, score: row.cc, isFinal: false });
-          comps.push({ name: 'Thi KTHP', weight: 90, score: row.ck, isFinal: true });
-        } else {
-          const s = row.ck !== null ? row.ck : (row.total !== null ? row.total : (row.tp !== null ? row.tp : row.cc));
+        } else if (row.cc === null && row.tp !== null) {
+          const tpWeight = cW === 0 ? tW : 30;
+          comps.push({ name: 'TP/TH', weight: tpWeight, score: row.tp, isFinal: false });
+          comps.push({ name: 'Thi KTHP', weight: 100 - tpWeight, score: row.ck, isFinal: true });
+        } else if (row.cc !== null && row.tp === null) {
+          comps.push({ name: 'Chuyên cần', weight: cW, score: row.cc, isFinal: false });
+          comps.push({ name: 'Thi KTHP', weight: 100 - cW, score: row.ck, isFinal: true });
+        } else if (row.ck !== null || row.total !== null) {
+          const s = row.ck !== null ? row.ck : row.total;
           comps.push({ name: 'Thi KTHP', weight: 100, score: s, isFinal: true });
+        } else {
+          comps.push({ name: 'Chuyên cần', weight: cW, score: null, isFinal: false });
+          comps.push({ name: 'TP/TH', weight: tW, score: null, isFinal: false });
+          comps.push({ name: 'Thi KTHP', weight: fW, score: null, isFinal: true });
         }
 
         state.courses.push({
           id: uid(),
-          semesterId: targetSemId,
+          semesterId: semId,
           name: row.name,
           credits: row.credits,
-          isCondition: false,
+          isCondition: Boolean(row.isCondition),
           targetGrade: 'A',
           components: comps
         });
