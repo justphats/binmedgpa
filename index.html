@@ -3510,7 +3510,23 @@
     const AUTH_ACCOUNTS_KEY = 'binmed_gpa_accounts_v1';
     const AUTH_SESSION_KEY = 'binmed_gpa_session_v1';
     const DEFAULT_CLOUD_URL = 'https://binmedgpa-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const DEVICE_SYNC_ID = (() => {
+      try {
+        let id = localStorage.getItem('binmed_gpa_device_id_v1');
+        if (!id) {
+          id = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          localStorage.setItem('binmed_gpa_device_id_v1', id);
+        }
+        return id;
+      } catch (e) {
+        return 'dev_' + Math.random().toString(36).slice(2, 10);
+      }
+    })();
     let cloudSyncTimer = null;
+    let cloudPollTimer = null;
+    let cloudSyncInFlight = false;
+    let cloudPendingPushAccount = null;
+    let lastCloudErrorToastAt = 0;
 
     function getAccountCloudUrl(account) {
       return (account && account.cloudUrl && account.cloudUrl.trim())
@@ -3569,14 +3585,59 @@
       return getStoredAccounts().find(a => a.id === id) || null;
     }
 
-    function normalizeLoadedState(parsed) {
-      if (parsed && Array.isArray(parsed.semesters) && Array.isArray(parsed.courses)) {
-        if (!parsed.graduationGoal || typeof parsed.graduationGoal !== 'object') {
-          parsed.graduationGoal = { targetGpa: 3.60, totalProgramCredits: 173 };
-        }
-        return parsed;
+    function coerceFirebaseArray(val) {
+      if (Array.isArray(val)) return val.filter((x) => x !== null && x !== undefined);
+      if (val && typeof val === 'object') {
+        return Object.keys(val)
+          .sort((a, b) => Number(a) - Number(b))
+          .map((k) => val[k])
+          .filter((x) => x !== null && x !== undefined);
       }
-      return null;
+      return [];
+    }
+
+    function normalizeLoadedState(parsed) {
+      if (!parsed || typeof parsed !== 'object') return null;
+      const semesters = coerceFirebaseArray(parsed.semesters);
+      const coursesRaw = coerceFirebaseArray(parsed.courses);
+      if (!Array.isArray(parsed.semesters) && !semesters.length && !coursesRaw.length) return null;
+
+      // Restore null component scores stripped by Firebase RTDB
+      const courses = coursesRaw.map((c) => {
+        if (!c || typeof c !== 'object') return c;
+        const comps = coerceFirebaseArray(c.components).map((comp) => ({
+          name: comp && comp.name ? String(comp.name) : 'Thành phần',
+          weight: comp && typeof comp.weight === 'number' ? comp.weight : (parseFloat(comp && comp.weight) || 0),
+          score: (comp && comp.score !== undefined && comp.score !== null && comp.score !== '')
+            ? Number(comp.score)
+            : null,
+          isFinal: Boolean(comp && comp.isFinal)
+        }));
+        return {
+          ...c,
+          credits: typeof c.credits === 'number' ? c.credits : (parseInt(c.credits, 10) || 0),
+          isCondition: Boolean(c.isCondition),
+          components: comps
+        };
+      });
+
+      const out = { ...parsed, semesters, courses };
+      if (!out.graduationGoal || typeof out.graduationGoal !== 'object') {
+        out.graduationGoal = { targetGpa: 3.60, totalProgramCredits: 173 };
+      }
+      return out;
+    }
+
+    function extractCloudState(cloudData) {
+      if (!cloudData || typeof cloudData !== 'object') return null;
+      if (typeof cloudData.stateJson === 'string' && cloudData.stateJson.trim()) {
+        try {
+          const parsed = JSON.parse(cloudData.stateJson);
+          const norm = normalizeLoadedState(parsed);
+          if (norm) return norm;
+        } catch (e) { /* fall back to cloudData.state */ }
+      }
+      return normalizeLoadedState(cloudData.state || null);
     }
 
     function loadAccountPayload(accountId) {
@@ -3587,18 +3648,26 @@
       } catch (e) { return null; }
     }
 
-    function saveAccountPayload(accountId, stateObj) {
-      const nowIso = new Date().toISOString();
+    function saveAccountPayload(accountId, stateObj, opts = {}) {
+      const existing = loadAccountPayload(accountId);
+      const nowIso = opts.updatedAt || new Date().toISOString();
+      const revision = (typeof opts.revision === 'number' && !isNaN(opts.revision))
+        ? opts.revision
+        : ((existing && typeof existing.revision === 'number') ? existing.revision : 0);
+      const dirty = (typeof opts.dirty === 'boolean') ? opts.dirty : true;
       try {
         const payload = {
           state: stateObj,
-          updatedAt: nowIso
+          updatedAt: nowIso,
+          revision,
+          dirty
         };
         localStorage.setItem(getUserDataKey(accountId), JSON.stringify(payload));
         const accounts = getStoredAccounts();
         const idx = accounts.findIndex(a => a.id === accountId);
         if (idx >= 0) {
           accounts[idx].lastSavedAt = nowIso;
+          if (typeof opts.revision === 'number') accounts[idx].cloudRevision = opts.revision;
           saveStoredAccounts(accounts);
         }
       } catch (e) { /* ignore */ }
@@ -6720,102 +6789,237 @@
       return getCloudRecordEndpointByUsername(account.username, getAccountCloudUrl(account));
     }
 
+    function setNavSyncIndicator(mode) {
+      const dot = document.getElementById('navAuthSyncDot');
+      if (!dot) return;
+      dot.classList.remove('bg-emerald-500', 'bg-amber-400', 'bg-rose-500', 'animate-pulse');
+      if (mode === 'syncing') {
+        dot.classList.add('bg-amber-400', 'animate-pulse');
+      } else if (mode === 'error') {
+        dot.classList.add('bg-rose-500');
+      } else {
+        dot.classList.add('bg-emerald-500');
+      }
+    }
+
     function scheduleCloudPush(account) {
+      if (!account) return;
+      cloudPendingPushAccount = account;
+      setNavSyncIndicator('syncing');
       if (cloudSyncTimer) clearTimeout(cloudSyncTimer);
       cloudSyncTimer = setTimeout(() => {
-        pushAccountToCloud(account, true);
-      }, 900);
+        cloudSyncTimer = null;
+        const target = cloudPendingPushAccount || getCurrentAccount();
+        cloudPendingPushAccount = null;
+        if (target) pushAccountToCloud(target, true);
+      }, 450);
+    }
+
+    function flushPendingCloudPush(useKeepalive = false) {
+      if (cloudSyncTimer) {
+        clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = null;
+      }
+      const acc = cloudPendingPushAccount || getCurrentAccount();
+      cloudPendingPushAccount = null;
+      if (!acc) return;
+      const localPayload = loadAccountPayload(acc.id);
+      if (localPayload && localPayload.dirty) {
+        pushAccountToCloud(acc, true, useKeepalive);
+      }
     }
 
     async function fetchCloudAccountRecord(username, customUrl) {
-      const endpoint = getCloudRecordEndpointByUsername(username, customUrl);
-      const res = await fetch(endpoint, { method: 'GET' });
+      const baseEndpoint = getCloudRecordEndpointByUsername(username, customUrl);
+      const bustUrl = `${baseEndpoint}?_t=${Date.now()}`;
+      const res = await fetch(bustUrl, { method: 'GET', cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return await res.json();
     }
 
-    async function pushAccountToCloud(account, silent = false) {
+    async function pushAccountToCloud(account, silent = false, useKeepalive = false) {
       if (!account) return false;
       const statusEl = document.getElementById('authCloudStatus');
+      cloudSyncInFlight = true;
+      setNavSyncIndicator('syncing');
       try {
         const endpoint = getCloudRecordEndpoint(account);
         if (statusEl) statusEl.textContent = 'Đang đồng bộ dữ liệu lên Cloud...';
         const nowIso = new Date().toISOString();
-        const res = await fetch(endpoint, {
+        const localPayload = loadAccountPayload(account.id);
+        const curRev = Math.max(
+          (localPayload && typeof localPayload.revision === 'number') ? localPayload.revision : 0,
+          (typeof account.cloudRevision === 'number') ? account.cloudRevision : 0
+        );
+        const nextRev = curRev + 1;
+        const bodyStr = JSON.stringify({
+          id: account.id,
+          username: account.username,
+          displayName: account.displayName,
+          studentId: account.studentId || '',
+          avatar: account.avatar || '',
+          passwordHash: account.passwordHash || '',
+          createdAt: account.createdAt || nowIso,
+          updatedAt: nowIso,
+          revision: nextRev,
+          deviceId: DEVICE_SYNC_ID,
+          stateJson: JSON.stringify(state),
+          state: state
+        });
+        const fetchOpts = {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            id: account.id,
-            username: account.username,
-            displayName: account.displayName,
-            studentId: account.studentId || '',
-            avatar: account.avatar || '',
-            passwordHash: account.passwordHash || '',
-            createdAt: account.createdAt || nowIso,
-            updatedAt: nowIso,
-            state: state
-          })
-        });
+          cache: 'no-store',
+          body: bodyStr
+        };
+        // keepalive has a ~64KB browser limit; only attach when payload fits safely
+        if (useKeepalive && bodyStr.length < 60000) {
+          fetchOpts.keepalive = true;
+        }
+        const res = await fetch(endpoint, fetchOpts);
         if (!res.ok) throw new Error('HTTP ' + res.status);
+
+        saveAccountPayload(account.id, state, { updatedAt: nowIso, revision: nextRev, dirty: false });
         const accounts = getStoredAccounts();
         const idx = accounts.findIndex(a => a.id === account.id);
         if (idx >= 0) {
           accounts[idx].lastSyncedAt = nowIso;
+          accounts[idx].cloudRevision = nextRev;
           accounts[idx].cloudUrl = getAccountCloudUrl(account);
           saveStoredAccounts(accounts);
         }
+        setNavSyncIndicator('synced');
         updateAuthUI();
-        if (statusEl) statusEl.textContent = `Đã tự động đồng bộ Cloud lúc ${formatShortTime(nowIso)}.`;
+        if (statusEl) statusEl.textContent = `Đã đồng bộ đa thiết bị lúc ${formatShortTime(nowIso)} (bản #${nextRev}).`;
         if (!silent) showToast('Đã đồng bộ tiến trình lên đám mây thành công!');
         return true;
       } catch (err) {
-        if (statusEl) statusEl.textContent = 'Đang lưu cục bộ (chưa kết nối Cloud: ' + (err.message || 'lỗi mạng') + ')';
-        if (!silent) showToast('Chưa kết nối được Cloud, dữ liệu vẫn đã lưu an toàn trên máy.', 'info');
+        setNavSyncIndicator('error');
+        if (statusEl) statusEl.textContent = 'Chưa đồng bộ được lên Cloud (' + (err.message || 'lỗi mạng') + ') — sẽ tự thử lại.';
+        if (!silent) {
+          showToast('Chưa kết nối được Cloud, dữ liệu vẫn đã lưu an toàn trên máy.', 'info');
+        } else if (Date.now() - lastCloudErrorToastAt > 30000) {
+          lastCloudErrorToastAt = Date.now();
+          showToast('Mạng đang gián đoạn — hệ thống sẽ tự đồng bộ lại ngay khi có kết nối.', 'info');
+        }
         return false;
+      } finally {
+        cloudSyncInFlight = false;
       }
     }
 
     async function pullAccountFromCloud(account, silent = false, onlyIfNewer = false) {
-      if (!account) return false;
+      if (!account || cloudSyncInFlight) return false;
       const statusEl = document.getElementById('authCloudStatus');
       try {
         const data = await fetchCloudAccountRecord(account.username, getAccountCloudUrl(account));
-        const norm = normalizeLoadedState(data && data.state ? data.state : null);
+        const norm = extractCloudState(data);
         if (!norm) {
-          if (statusEl) statusEl.textContent = 'Chưa có bản lưu Cloud — sẽ tự động tải lên khi bạn chỉnh sửa.';
-          if (!silent) showToast('Chưa có bản lưu trên Cloud — hãy bấm "Đẩy lên Cloud".', 'info');
+          // Cloud has no record yet: if local has data, auto-push it up so other devices can sync!
+          if (onlyIfNewer) {
+            await pushAccountToCloud(account, true);
+          } else {
+            if (statusEl) statusEl.textContent = 'Chưa có bản lưu Cloud — sẽ tự động tải lên khi bạn chỉnh sửa.';
+            if (!silent) showToast('Chưa có bản lưu trên Cloud — hãy bấm "Đẩy lên Cloud".', 'info');
+          }
           return false;
         }
+        const localPayload = loadAccountPayload(account.id);
+        const localRev = (localPayload && typeof localPayload.revision === 'number') ? localPayload.revision : 0;
+        const cloudRev = (typeof data.revision === 'number') ? data.revision : 0;
+        const localTime = localPayload && localPayload.updatedAt ? Date.parse(localPayload.updatedAt) : 0;
+        const cloudTime = data.updatedAt ? Date.parse(data.updatedAt) : 0;
+        const localDirty = Boolean(localPayload && localPayload.dirty);
+
         if (onlyIfNewer) {
-          const localPayload = loadAccountPayload(account.id);
-          const localTime = localPayload && localPayload.updatedAt ? Date.parse(localPayload.updatedAt) : 0;
-          const cloudTime = data.updatedAt ? Date.parse(data.updatedAt) : 0;
-          if (localTime && cloudTime && localTime >= cloudTime) {
+          // If this device has unsynced local edits that are at least as new as Cloud, push them up!
+          if (localDirty && (localRev >= cloudRev || (cloudRev === 0 && localTime > cloudTime))) {
+            await pushAccountToCloud(account, true);
+            return false;
+          }
+          // Determine whether Cloud is strictly newer than local
+          const cloudIsNewer =
+            !localPayload ||
+            (cloudRev > localRev) ||
+            (cloudRev === localRev && cloudTime > localTime + 500) ||
+            (cloudRev === 0 && localRev === 0 && cloudTime > localTime);
+          if (!cloudIsNewer) {
+            setNavSyncIndicator('synced');
             return false;
           }
         }
+
         state = norm;
-        saveAccountPayload(account.id, state);
+        saveAccountPayload(account.id, state, {
+          updatedAt: data.updatedAt || new Date().toISOString(),
+          revision: Math.max(cloudRev, localRev),
+          dirty: false
+        });
         const accounts = getStoredAccounts();
         const idx = accounts.findIndex(a => a.id === account.id);
         if (idx >= 0) {
           if (data.displayName) accounts[idx].displayName = data.displayName;
           if (typeof data.studentId === 'string') accounts[idx].studentId = data.studentId;
           if (typeof data.avatar === 'string' && data.avatar) accounts[idx].avatar = data.avatar;
+          accounts[idx].cloudRevision = Math.max(cloudRev, localRev);
           accounts[idx].lastSyncedAt = new Date().toISOString();
           saveStoredAccounts(accounts);
         }
         syncPlannerInputsFromState();
         renderAll();
         updateAuthUI();
+        setNavSyncIndicator('synced');
         if (statusEl) statusEl.textContent = `Đã đồng bộ từ Cloud (cập nhật ${formatShortTime(data.updatedAt)}).`;
-        if (!silent) showToast('Đã tải tiến trình mới nhất từ Cloud!');
+        if (!silent) {
+          showToast('Đã tải tiến trình mới nhất từ Cloud!');
+        } else if (data.deviceId && data.deviceId !== DEVICE_SYNC_ID) {
+          showToast('Đã tự động đồng bộ dữ liệu mới nhất từ thiết bị khác!');
+        }
         return true;
       } catch (err) {
         if (statusEl) statusEl.textContent = 'Không thể tải từ Cloud: ' + (err.message || 'Lỗi mạng');
         if (!silent) showToast('Không thể kéo dữ liệu từ Cloud.', 'error');
         return false;
       }
+    }
+
+    function startRealtimeCloudSync() {
+      if (cloudPollTimer) clearInterval(cloudPollTimer);
+      // Poll every 8 seconds while page is visible so PC <-> Phone stays automatically in sync
+      cloudPollTimer = setInterval(() => {
+        if (document.visibilityState !== 'visible') return;
+        const acc = getCurrentAccount();
+        if (acc && !cloudSyncTimer) {
+          pullAccountFromCloud(acc, true, true);
+        }
+      }, 8000);
+
+      document.addEventListener('visibilitychange', () => {
+        const acc = getCurrentAccount();
+        if (!acc) return;
+        if (document.visibilityState === 'hidden') {
+          flushPendingCloudPush(true);
+        } else if (document.visibilityState === 'visible') {
+          pullAccountFromCloud(acc, true, true);
+        }
+      });
+
+      window.addEventListener('focus', () => {
+        const acc = getCurrentAccount();
+        if (acc && !cloudSyncTimer) pullAccountFromCloud(acc, true, true);
+      });
+
+      window.addEventListener('online', () => {
+        const acc = getCurrentAccount();
+        if (!acc) return;
+        const lp = loadAccountPayload(acc.id);
+        if (lp && lp.dirty) pushAccountToCloud(acc, true);
+        else pullAccountFromCloud(acc, true, true);
+      });
+
+      window.addEventListener('pagehide', () => {
+        flushPendingCloudPush(true);
+      });
     }
 
     function syncPlannerInputsFromState() {
@@ -7692,9 +7896,13 @@
           idx = accounts.length - 1;
           saveStoredAccounts(accounts);
           setActiveSessionId(importedAcc.id);
-          const normCloud = normalizeLoadedState(cloudData.state);
+          const normCloud = extractCloudState(cloudData);
           state = normCloud || getSampleState();
-          saveAccountPayload(importedAcc.id, state);
+          saveAccountPayload(importedAcc.id, state, {
+            updatedAt: cloudData.updatedAt || nowIso,
+            revision: typeof cloudData.revision === 'number' ? cloudData.revision : 1,
+            dirty: false
+          });
           syncPlannerInputsFromState();
           renderAll();
           updateAuthUI();
@@ -7719,12 +7927,27 @@
         const localPayload = loadAccountPayload(acc.id);
         const localTime = localPayload && localPayload.updatedAt ? Date.parse(localPayload.updatedAt) : 0;
         const cloudTime = cloudData && cloudData.updatedAt ? Date.parse(cloudData.updatedAt) : 0;
-        const cloudState = normalizeLoadedState(cloudData && cloudData.state ? cloudData.state : null);
+        const localRev = (localPayload && typeof localPayload.revision === 'number') ? localPayload.revision : 0;
+        const cloudRev = (cloudData && typeof cloudData.revision === 'number') ? cloudData.revision : 0;
+        const localDirty = Boolean(localPayload && localPayload.dirty);
+        const cloudState = extractCloudState(cloudData);
         const localState = normalizeLoadedState(localPayload && localPayload.state ? localPayload.state : localPayload);
 
-        if (cloudState && cloudTime >= localTime) {
+        const preferCloud = Boolean(cloudState) && (
+          !localState ||
+          !localDirty ||
+          cloudRev > localRev ||
+          (cloudRev === localRev && cloudTime >= localTime)
+        );
+
+        if (preferCloud) {
           state = cloudState;
-          saveAccountPayload(acc.id, state);
+          saveAccountPayload(acc.id, state, {
+            updatedAt: (cloudData && cloudData.updatedAt) || nowIso,
+            revision: Math.max(cloudRev, localRev),
+            dirty: false
+          });
+          accounts[idx].cloudRevision = Math.max(cloudRev, localRev);
           accounts[idx].lastSyncedAt = nowIso;
           saveStoredAccounts(accounts);
         } else if (localState) {
@@ -7732,7 +7955,7 @@
           pushAccountToCloud(accounts[idx], true);
         } else {
           state = getSampleState();
-          saveAccountPayload(acc.id, state);
+          saveAccountPayload(acc.id, state, { dirty: true });
           pushAccountToCloud(accounts[idx], true);
         }
 
@@ -9889,6 +10112,7 @@
       if (activeAcc) {
         pullAccountFromCloud(activeAcc, true, true);
       }
+      startRealtimeCloudSync();
     });
   </script>
 </body>
