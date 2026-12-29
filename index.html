@@ -2231,7 +2231,7 @@
       border: 1px solid var(--h-border);
       cursor: pointer;
       outline: none;
-      max-width: 265px;
+      max-width: 100%;
       text-overflow: ellipsis;
       transition: border-color 0.18s ease, background-color 0.18s ease;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23556687' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -14729,6 +14729,7 @@
       let hunterManualOverride = false;
       let hunterLastVipMsg = '';
       let hunterSelectedSemId = null;
+      let hunterManualSemOverride = false;
 
       function ensureHunterState() {
         if (!state.hunter || typeof state.hunter !== 'object') {
@@ -15131,7 +15132,19 @@
         document.getElementById('hunterLadderSummaryPill').textContent = `Đã mở ${current.level} / 6`;
 
         // Season Quests (auto-select latest semester with grades, user can switch freely)
-        const semesters = Array.isArray(state.semesters) ? state.semesters : [];
+        const rawSemesters = Array.isArray(state.semesters) ? state.semesters : [];
+        const getSemSortKey = (s, idx) => {
+          const ym = String(s.year || '').match(/(\d{4})/);
+          const yr = ym ? parseInt(ym[1], 10) : 0;
+          const nm = String(s.name || '').match(/(\d+)/);
+          const term = nm ? parseInt(nm[1], 10) : idx;
+          return yr * 100 + term;
+        };
+        const semesters = rawSemesters
+          .map((s, idx) => ({ s, key: getSemSortKey(s, idx), idx }))
+          .sort((a, b) => (a.key - b.key) || (a.idx - b.idx))
+          .map(x => x.s);
+
         const semHasGrades = (semId) => {
           const list = (state.courses || []).filter(c => c.semesterId === semId);
           if (!list.length) return false;
@@ -15139,7 +15152,7 @@
           return (st.gpaCredits || 0) > 0 || (st.completedCount || 0) > 0;
         };
 
-        if (!hunterSelectedSemId || !semesters.some(s => s.id === hunterSelectedSemId)) {
+        if (!hunterManualSemOverride || !hunterSelectedSemId || !semesters.some(s => s.id === hunterSelectedSemId)) {
           let latestGraded = null;
           for (let i = semesters.length - 1; i >= 0; i--) {
             if (semHasGrades(semesters[i].id)) {
@@ -15154,13 +15167,13 @@
         if (semSel) {
           if (semesters.length) {
             const orderedSems = [...semesters].reverse();
+            const esc = (v) => String(v || '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
             semSel.innerHTML = orderedSems.map(s => {
-              const esc = (v) => String(v || '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
               const yearLabel = (typeof getStudyYearLabel === 'function' && s.year) ? getStudyYearLabel(s.year) : '';
-              const safeName = esc(s.name || 'Học kỳ');
-              const safeYear = esc(s.year || '');
-              const fullLabel = `${yearLabel ? yearLabel + ' · ' : ''}${safeName}${safeYear ? ' (' + safeYear + ')' : ''}`;
-              return `<option value="${s.id}">${fullLabel}</option>`;
+              const rawName = String(s.name || 'Học kỳ').trim().replace(/^HK\s*(\d+)/i, 'Học kỳ $1');
+              const normYear = String(s.year || '').trim().replace(/(\d{4})\s*[-–—]\s*(\d{4})/, '$1 - $2');
+              const fullLabel = `${yearLabel ? esc(yearLabel) + ' · ' : ''}${esc(rawName)}${normYear ? ' (' + esc(normYear) + ')' : ''}`;
+              return `<option value="${esc(s.id)}">${fullLabel}</option>`;
             }).join('');
             semSel.value = hunterSelectedSemId;
             semSel.disabled = false;
@@ -15411,6 +15424,7 @@
       if (semSelEl) {
         semSelEl.addEventListener('change', (e) => {
           hunterSelectedSemId = e.target.value;
+          hunterManualSemOverride = true;
           renderHunterHub();
         });
       }
