@@ -2218,6 +2218,35 @@
     }
     .hunter-pill.gold { background: var(--h-gold-soft); color: var(--h-gold); border-color: var(--h-gold-border); }
     .hunter-pill.ok { background: var(--h-ok-soft); color: var(--h-ok); border-color: var(--h-ok-border); }
+    .hunter-sem-select {
+      appearance: none;
+      -webkit-appearance: none;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 26px 4px 10px;
+      border-radius: 999px;
+      background-color: var(--h-surface);
+      color: var(--h-text);
+      border: 1px solid var(--h-border);
+      cursor: pointer;
+      outline: none;
+      max-width: 265px;
+      text-overflow: ellipsis;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23556687' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 9px center;
+      background-size: 10px 6px;
+    }
+    .hunter-sem-select:hover, .hunter-sem-select:focus { border-color: var(--h-primary); }
+    body.dark-mode .hunter-sem-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23A9BAD8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+    body.dark-mode .hunter-sem-select option {
+      background-color: #0B1633;
+      color: #F4F7FC;
+    }
 
     .hunter-journey-top {
       display: grid;
@@ -2509,6 +2538,125 @@
       .hunter-tab { padding: 0 8px; font-size: 12px; }
     }
 
+
+    /* ==================== MULTI-DEVICE RESPONSIVE AUDIT & MOBILE POLISH ==================== */
+    html, body {
+      overflow-x: clip;
+    }
+    .overflow-x-auto {
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (max-width: 639px) {
+      /* Tighter, cleaner card padding & spacing on mobile phones */
+      #tab-transcript .binmed-stat-card {
+        padding: 12px !important;
+      }
+      #achievementsStrip {
+        gap: 10px !important;
+      }
+      .ach-min-card {
+        padding: 11px 12px !important;
+        gap: 6px !important;
+      }
+      .ach-min-title {
+        font-size: 13px !important;
+      }
+      .ach-min-sub, .ach-min-foot {
+        font-size: 11px !important;
+      }
+      /* Keep compact pill selects tidy on phones without overflowing */
+      #tab-hunter .hunter-sem-select {
+        max-width: 100% !important;
+        font-size: 13px !important;
+        padding: 6px 28px 6px 12px !important;
+      }
+      /* Calendar iframe respects dynamic mobile viewport (dvh) & notch safe-area */
+      #tab-calendar .gcal-iframe {
+        height: calc(100dvh - 220px) !important;
+        min-height: 440px !important;
+      }
+      #gcalSidebar {
+        padding-top: max(18px, env(safe-area-inset-top, 0px)) !important;
+        padding-bottom: max(20px, env(safe-area-inset-bottom, 0px)) !important;
+      }
+    }
+    /* Dark mode polish for mobile planner cards & course cards */
+    body.dark-mode .mobile-plan-card,
+    body.dark-mode .mobile-course-card {
+      background: rgba(15, 28, 58, 0.92) !important;
+      border-color: rgba(96, 165, 250, 0.28) !important;
+      color: #F8FAFC !important;
+    }
+    body.dark-mode .mobile-plan-card.pinned {
+      background: rgba(120, 53, 15, 0.24) !important;
+      border-color: rgba(251, 191, 36, 0.45) !important;
+    }
+    body.dark-mode .mobile-plan-subbox {
+      background: rgba(9, 19, 42, 0.72) !important;
+      border-color: rgba(96, 165, 250, 0.22) !important;
+    }
+    body.dark-mode #tab-planner .planner-banner-box {
+      background: rgba(15, 31, 66, 0.88) !important;
+      border-color: rgba(96, 165, 250, 0.35) !important;
+      color: #F8FAFC !important;
+    }
+    body.dark-mode #tab-planner .planner-banner-box * {
+      color: inherit;
+    }
+    body.dark-mode #tab-planner .planner-banner-inner {
+      background: rgba(7, 16, 36, 0.75) !important;
+      border-color: rgba(96, 165, 250, 0.25) !important;
+      color: #E2E8F0 !important;
+    }
+  
+    /* === BINMED 4-FIELD SECURITY & LEGACY MODAL === */
+    .sec-grid { display: flex; flex-direction: column; gap: 10px; }
+    .sec-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 520px) { .sec-two-col { grid-template-columns: 1fr; } }
+    .sec-field { display: flex; flex-direction: column; gap: 4px; }
+    .sec-field-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .sec-label { font-size: 11.5px; font-weight: 700; color: #10285C; }
+    .sec-hint { font-size: 10.5px; font-weight: 700; color: #1F6FFF; }
+    .sec-input {
+      width: 100%; padding: 8px 11px; font-size: 13px; font-weight: 600;
+      background: #F8FAFC; color: #0A1A44; border: 1px solid #D2DEF2; border-radius: 11px;
+      outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .sec-input:focus { border-color: #1F6FFF; box-shadow: 0 0 0 2px rgba(31,111,255,0.18); background: #FFF; }
+    .sec-color-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    @media (max-width: 480px) { .sec-color-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sec-color-chip {
+      border: 1.5px solid #D2DEF2; background: #F8FAFC; color: #0A1A44;
+      min-height: 33px; padding: 0 7px; border-radius: 9px; font-size: 11.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s ease;
+    }
+    .sec-color-chip:hover { border-color: #1F6FFF; }
+    .sec-color-chip.selected {
+      border-color: #1F6FFF; background: #EFF6FF;
+      box-shadow: 0 0 0 2px rgba(31,111,255,0.18);
+    }
+    .sec-swatch {
+      width: 11px; height: 11px; border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0;
+    }
+    body.dark-mode .sec-label { color: #E2E8F0 !important; }
+    body.dark-mode .sec-hint { color: #60A5FA !important; }
+    body.dark-mode .sec-input {
+      background: #0F1D3D !important; color: #F8FAFC !important;
+      border-color: rgba(148,184,245,0.28) !important;
+    }
+    body.dark-mode .sec-input:focus { border-color: #38BDF8 !important; }
+    body.dark-mode .sec-color-chip {
+      background: #0F1D3D !important; color: #E2E8F0 !important;
+      border-color: rgba(148,184,245,0.25) !important;
+    }
+    body.dark-mode .sec-color-chip.selected {
+      background: rgba(31,111,255,0.28) !important;
+      border-color: #60A5FA !important; color: #FFFFFF !important;
+    }
+    body.dark-mode #legacySecurityModal .legacy-card {
+      background: #0D1834 !important; border-color: rgba(148,184,245,0.3) !important; color: #F8FAFC !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -2914,27 +3062,24 @@
         </div>
       </div>
 
-      <!-- Mobile / Tablet Compact Single-Row Nav (< lg) -->
-      <nav class="grid grid-cols-6 lg:hidden items-stretch gap-1 sm:gap-1.5 pt-1.5 sm:pt-2 mt-1.5 sm:mt-2 border-t border-[#E6EEFB]" aria-label="Điều hướng di động">
-        <button type="button" data-tab="transcript" class="tab-btn active flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wide rounded-xl whitespace-nowrap">
+      <!-- Mobile (3x2) / Tablet (6x1) Balanced Nav (< lg) -->
+      <nav class="grid grid-cols-3 sm:grid-cols-6 lg:hidden items-stretch gap-1.5 pt-2 mt-2 border-t border-[#E6EEFB]" aria-label="Điều hướng di động">
+        <button type="button" data-tab="transcript" class="tab-btn active flex items-center justify-center px-2 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wide rounded-xl whitespace-nowrap">
           <span>Bảng điểm</span>
         </button>
-        <button type="button" data-tab="planner" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wide rounded-xl whitespace-nowrap">
-          <span class="sm:hidden">Kế hoạch</span>
-          <span class="hidden sm:inline">Kế hoạch GPA</span>
+        <button type="button" data-tab="planner" class="tab-btn flex items-center justify-center px-2 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wide rounded-xl whitespace-nowrap">
+          <span>Kế hoạch GPA</span>
         </button>
-        <button type="button" data-tab="mcq" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wide rounded-xl whitespace-nowrap">
-          <span class="sm:hidden">Tính câu</span>
-          <span class="hidden sm:inline">Tính câu thi</span>
+        <button type="button" data-tab="mcq" class="tab-btn flex items-center justify-center px-2 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wide rounded-xl whitespace-nowrap">
+          <span>Tính câu thi</span>
         </button>
-        <button type="button" data-tab="calendar" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wide rounded-xl whitespace-nowrap">
+        <button type="button" data-tab="calendar" class="tab-btn flex items-center justify-center px-2 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wide rounded-xl whitespace-nowrap">
           <span>Lịch học</span>
         </button>
-        <button type="button" data-tab="hunter" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wide rounded-xl whitespace-nowrap">
-          <span class="sm:hidden">Săn A</span>
-          <span class="hidden sm:inline">Thợ săn A</span>
+        <button type="button" data-tab="hunter" class="tab-btn flex items-center justify-center px-2 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wide rounded-xl whitespace-nowrap">
+          <span>Thợ săn A</span>
         </button>
-        <button type="button" data-tab="reference" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-bold uppercase tracking-tight sm:tracking-wide rounded-xl whitespace-nowrap">
+        <button type="button" data-tab="reference" class="tab-btn flex items-center justify-center px-2 py-2 text-[11px] sm:text-xs font-bold uppercase tracking-wide rounded-xl whitespace-nowrap">
           <span>Quy chế</span>
         </button>
       </nav>
@@ -3052,27 +3197,31 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 text-xs">
-            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
-              <label for="dashGradTargetInput" class="font-semibold text-slate-600">Mục tiêu:</label>
-              <input id="dashGradTargetInput" type="number" step="0.01" min="2.00" max="4.00" value="3.60"
-                class="w-16 bg-white border border-slate-200 rounded-lg px-1.5 py-0.5 text-xs font-bold text-slate-900 tabular-nums text-center focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <div class="w-full lg:w-auto flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2 text-xs">
+            <div class="grid grid-cols-2 sm:flex items-center gap-2">
+              <div class="flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                <label for="dashGradTargetInput" class="font-semibold text-slate-600 whitespace-nowrap">Mục tiêu:</label>
+                <input id="dashGradTargetInput" type="number" step="0.01" min="2.00" max="4.00" value="3.60"
+                  class="w-16 bg-white border border-slate-200 rounded-lg px-1.5 py-0.5 text-xs font-bold text-slate-900 tabular-nums text-center focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div class="flex items-center justify-between gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1.5">
+                <label for="dashGradTotalCrInput" class="font-semibold text-slate-600 whitespace-nowrap">Tổng TC:</label>
+                <input id="dashGradTotalCrInput" type="number" step="1" min="10" max="300" value="173"
+                  class="w-16 bg-white border border-slate-200 rounded-lg px-1.5 py-0.5 text-xs font-bold text-slate-900 tabular-nums text-center focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
             </div>
-            <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1">
-              <label for="dashGradTotalCrInput" class="font-semibold text-slate-600">Tổng TC GPA:</label>
-              <input id="dashGradTotalCrInput" type="number" step="1" min="10" max="300" value="173"
-                class="w-16 bg-white border border-slate-200 rounded-lg px-1.5 py-0.5 text-xs font-bold text-slate-900 tabular-nums text-center focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <div class="flex items-center justify-between sm:justify-start gap-1.5">
+              <div class="flex items-center gap-1">
+                <button type="button" data-grad-target="3.60" class="dash-grad-preset px-2.5 py-1.5 text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition">3.60</button>
+                <button type="button" data-grad-target="3.20" class="dash-grad-preset px-2.5 py-1.5 text-[11px] font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg border border-blue-200 transition">3.20</button>
+                <button type="button" data-grad-target="2.50" class="dash-grad-preset px-2.5 py-1.5 text-[11px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-lg border border-amber-200 transition">2.50</button>
+              </div>
+              <button id="btnJumpToGradPlanner" type="button"
+                class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-blue-700 bg-[#eff6ff] hover:bg-blue-100 border border-blue-200 rounded-lg transition shrink-0">
+                <span>Chi tiết</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
             </div>
-            <div class="flex items-center gap-1">
-              <button type="button" data-grad-target="3.60" class="dash-grad-preset px-2 py-1 text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg border border-emerald-200 transition">3.60</button>
-              <button type="button" data-grad-target="3.20" class="dash-grad-preset px-2 py-1 text-[11px] font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg border border-blue-200 transition">3.20</button>
-              <button type="button" data-grad-target="2.50" class="dash-grad-preset px-2 py-1 text-[11px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-lg border border-amber-200 transition">2.50</button>
-            </div>
-            <button id="btnJumpToGradPlanner" type="button"
-              class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold text-blue-700 bg-[#eff6ff] hover:bg-blue-100 border border-blue-200 rounded-lg transition">
-              <span>Chi tiết</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
           </div>
         </div>
 
@@ -3112,7 +3261,7 @@
       <!-- Charts Row -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div class="lg:col-span-2 bg-white/95 rounded-2xl border border-blue-100/90 p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-3">
             <div>
               <h2 class="text-sm font-bold text-slate-900">Biểu đồ GPA theo Học kỳ (Hệ 4)</h2>
               <p class="text-xs text-slate-500">So sánh ĐTBHK từng kỳ và ĐTB Tích lũy</p>
@@ -3162,45 +3311,47 @@
       </div>
 
       <!-- Semester Controls + View Mode Toggle (Table vs Drag-and-Drop Board) -->
-      <div id="semesterControlsBar" class="flex flex-wrap items-center justify-between gap-3 bg-white/95 rounded-2xl border border-blue-100/90 p-3.5 shadow-sm">
-        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[220px]">
-          <label for="filterYear" class="text-xs font-semibold text-slate-600">Năm học:</label>
-          <select id="filterYear" class="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="ALL">Tất cả năm học</option>
-          </select>
-          <div class="relative flex-1 min-w-[150px] max-w-[240px]">
+      <div id="semesterControlsBar" class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 bg-white/95 rounded-2xl border border-blue-100/90 p-3.5 shadow-sm">
+        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 flex-1">
+          <div class="flex items-center gap-2">
+            <label for="filterYear" class="text-xs font-semibold text-slate-600 shrink-0">Năm học:</label>
+            <select id="filterYear" class="flex-1 sm:flex-none text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="ALL">Tất cả năm học</option>
+            </select>
+          </div>
+          <div class="relative flex-1 sm:max-w-[260px]">
             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             <input id="searchCourseInput" type="search" placeholder="Tìm nhanh môn học..."
               class="w-full pl-8 pr-2.5 py-1.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
           <!-- View Mode Switcher -->
-          <div class="inline-flex items-center p-0.5 rounded-xl bg-[#F2F7FF] border border-[#D2DEF2]">
+          <div class="col-span-2 sm:col-span-1 inline-flex items-center justify-center p-0.5 rounded-xl bg-[#F2F7FF] border border-[#D2DEF2]">
             <button id="btnViewTable" type="button" title="Xem dạng bảng chi tiết (vẫn hỗ trợ kéo thả)"
-              class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold rounded-lg bg-white text-[#1553D6] shadow-xs transition">
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-extrabold rounded-lg bg-white text-[#1553D6] shadow-xs transition">
               <i data-lucide="list" class="w-3.5 h-3.5"></i>
               <span>Bảng</span>
             </button>
             <button id="btnViewKanban" type="button" title="Chế độ Bảng kéo thả trực quan giữa các học kỳ"
-              class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-lg text-[#3F5380] hover:text-[#1553D6] transition">
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-bold rounded-lg text-[#3F5380] hover:text-[#1553D6] transition">
               <i data-lucide="columns-3" class="w-3.5 h-3.5"></i>
               <span>Kéo thả HK</span>
             </button>
           </div>
           <button id="btnAddSemester" type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold text-blue-700 bg-[#eff6ff] hover:bg-blue-100 border border-blue-200 rounded-xl transition">
-            <i data-lucide="folder-plus" class="w-4 h-4"></i>
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-semibold text-blue-700 bg-[#eff6ff] hover:bg-blue-100 border border-blue-200 rounded-xl transition">
+            <i data-lucide="folder-plus" class="w-4 h-4 shrink-0"></i>
             <span>Thêm học kỳ</span>
           </button>
           <button id="btnOpenTranscriptImport" type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition">
-            <i data-lucide="file-up" class="w-4 h-4"></i>
-            <span>Nhập file / Ảnh điểm</span>
+            class="inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition">
+            <i data-lucide="file-up" class="w-4 h-4 shrink-0"></i>
+            <span>Nhập điểm</span>
           </button>
           <button id="btnAddCourseGlobal" type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-xl shadow-sm transition">
-            <i data-lucide="plus" class="w-4 h-4"></i>
+            class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 text-xs sm:text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-xl shadow-sm transition">
+            <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
             <span>Thêm môn học</span>
           </button>
         </div>
@@ -3224,32 +3375,31 @@
     </section>
 
     <!-- ==================== TAB 2: GPA PLANNER ==================== -->
-    <section id="tab-planner" class="hidden space-y-5">
+    <section id="tab-planner" class="hidden space-y-4 sm:space-y-5">
       <!-- Graduation Goal Planner Card -->
-      <div class="bg-white/95 rounded-2xl border border-blue-100/90 p-5 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <img data-sticker="running_med" alt="Kế hoạch GPA" class="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 binmed-sticker" />
-            <div>
-              <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="graduation-cap" class="w-5 h-5 text-amber-600"></i>
-                <span>Mục tiêu GPA ra trường (Toàn khóa)</span>
+      <div class="bg-white/95 rounded-2xl border border-blue-100/90 p-3.5 sm:p-5 shadow-sm space-y-4">
+        <div class="flex items-start justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <img data-sticker="running_med" alt="Kế hoạch GPA" class="w-11 h-11 sm:w-14 sm:h-14 object-contain shrink-0 binmed-sticker" />
+            <div class="min-w-0">
+              <h2 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                Mục tiêu GPA ra trường (Toàn khóa)
               </h2>
-              <p class="text-xs text-slate-500 mt-0.5">Tính tự động GPA trung bình cần duy trì cho toàn bộ số tín chỉ còn lại đến khi tốt nghiệp theo QĐ 2018.</p>
+              <p class="text-[11.5px] sm:text-xs text-slate-500 mt-0.5 leading-relaxed">Tính tự động GPA trung bình cần duy trì cho toàn bộ số tín chỉ còn lại đến khi tốt nghiệp.</p>
             </div>
           </div>
-          <span id="gradStatusPill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Khả thi</span>
+          <span id="gradStatusPill" class="px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">Khả thi</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div>
             <label for="gradTargetGpa" class="block text-xs font-semibold text-slate-600 mb-1">Mục tiêu GPA ra trường (Hệ 4)</label>
             <input id="gradTargetGpa" type="number" step="0.01" min="2.00" max="4.00" value="3.60"
               class="w-full px-3 py-2 text-sm font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            <div class="flex flex-wrap gap-1 mt-1.5">
-              <button type="button" data-grad-target="3.60" class="grad-target-preset px-2 py-0.5 text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-md border border-emerald-200">Xuất sắc (3.6)</button>
-              <button type="button" data-grad-target="3.20" class="grad-target-preset px-2 py-0.5 text-[11px] font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-md border border-blue-200">Giỏi (3.2)</button>
-              <button type="button" data-grad-target="2.50" class="grad-target-preset px-2 py-0.5 text-[11px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-md border border-amber-200">Khá (2.5)</button>
+            <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 mt-1.5">
+              <button type="button" data-grad-target="3.60" class="grad-target-preset px-2 py-1 text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg border border-emerald-200 text-center">XS (3.6)</button>
+              <button type="button" data-grad-target="3.20" class="grad-target-preset px-2 py-1 text-[11px] font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg border border-blue-200 text-center">Giỏi (3.2)</button>
+              <button type="button" data-grad-target="2.50" class="grad-target-preset px-2 py-1 text-[11px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-lg border border-amber-200 text-center">Khá (2.5)</button>
             </div>
           </div>
 
@@ -3257,75 +3407,78 @@
             <label for="gradTotalCredits" class="block text-xs font-semibold text-slate-600 mb-1">Tổng TC tính GPA toàn khóa</label>
             <input id="gradTotalCredits" type="number" step="1" min="10" max="300" value="173"
               class="w-full px-3 py-2 text-sm font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            <div class="flex flex-wrap gap-1 mt-1.5">
-              <button type="button" data-grad-cr="173" class="grad-cr-preset px-2 py-0.5 text-[11px] font-semibold bg-[#eff6ff] text-blue-700 hover:bg-blue-100 rounded-md border border-blue-200">173 TC (Thực tế)</button>
-              <button type="button" data-grad-cr="191" class="grad-cr-preset px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-md border border-slate-200">191 TC (CTĐT)</button>
-              <button type="button" data-grad-cr="210" class="grad-cr-preset px-2 py-0.5 text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-md border border-slate-200">210 TC</button>
+            <div class="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 mt-1.5">
+              <button type="button" data-grad-cr="173" class="grad-cr-preset px-2 py-1 text-[11px] font-semibold bg-[#eff6ff] text-blue-700 hover:bg-blue-100 rounded-lg border border-blue-200 text-center">173 TC</button>
+              <button type="button" data-grad-cr="191" class="grad-cr-preset px-2 py-1 text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg border border-slate-200 text-center">191 TC</button>
+              <button type="button" data-grad-cr="210" class="grad-cr-preset px-2 py-1 text-[11px] font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 rounded-lg border border-slate-200 text-center">210 TC</button>
             </div>
           </div>
 
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-center">
-            <div class="text-xs font-semibold text-slate-500">Đã tích lũy (tính GPA)</div>
-            <div id="gradCompletedCredits" class="mt-1 text-xl font-extrabold text-slate-900 tabular-nums">0 TC</div>
-            <div id="gradCurrentGpaNote" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">ĐTBTL hiện tại: 0.00</div>
-          </div>
+          <div class="grid grid-cols-2 sm:contents gap-2.5">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-center">
+              <div class="text-[11px] sm:text-xs font-semibold text-slate-500">Đã tích lũy (GPA)</div>
+              <div id="gradCompletedCredits" class="mt-1 text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums">0 TC</div>
+              <div id="gradCurrentGpaNote" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">ĐTBTL: 0.00</div>
+            </div>
 
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-center">
-            <div class="text-xs font-semibold text-slate-500">Số tín chỉ còn lại</div>
-            <div id="gradRemainingCredits" class="mt-1 text-xl font-extrabold text-blue-700 tabular-nums">0 TC</div>
-            <div id="gradProgressPct" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Hoàn thành 0% chương trình</div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 flex flex-col justify-center">
+              <div class="text-[11px] sm:text-xs font-semibold text-slate-500">Tín chỉ còn lại</div>
+              <div id="gradRemainingCredits" class="mt-1 text-lg sm:text-xl font-extrabold text-blue-700 tabular-nums">0 TC</div>
+              <div id="gradProgressPct" class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Hoàn thành 0%</div>
+            </div>
           </div>
         </div>
 
         <!-- Graduation Goal Result Banner -->
-        <div id="gradPlanResult" class="rounded-2xl p-4 bg-[#eff6ff] border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-semibold text-[#133470] uppercase tracking-wide">GPA trung bình cần đạt cho các tín chỉ còn lại</div>
-            <div class="mt-1 flex items-baseline gap-2.5">
-              <span id="gradRequiredGpa" class="text-3xl font-extrabold text-[#0f2a5c] tabular-nums">0.00</span>
+        <div id="gradPlanResult" class="planner-banner-box rounded-2xl p-3.5 sm:p-4 bg-[#eff6ff] border border-blue-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="text-[11px] sm:text-xs font-semibold text-[#133470] uppercase tracking-wide">GPA trung bình cần đạt cho TC còn lại</div>
+            <div class="mt-1 flex flex-wrap items-baseline gap-2">
+              <span id="gradRequiredGpa" class="text-2xl sm:text-3xl font-extrabold text-[#0f2a5c] tabular-nums">0.00</span>
               <span id="gradRequiredRank" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-[#133470] border border-blue-200">—</span>
             </div>
-            <p id="gradRequiredHint" class="text-xs text-[#133470] mt-1">—</p>
+            <p id="gradRequiredHint" class="text-xs text-[#133470] mt-1 leading-relaxed">—</p>
           </div>
-          <div class="text-xs text-[#0f2a5c] bg-white/80 rounded-xl p-3 border border-blue-100 w-full sm:w-auto sm:min-w-[235px] space-y-1">
-            <div class="flex justify-between gap-2"><span>GPA tối đa có thể ra trường:</span><strong id="gradMaxPossible" class="tabular-nums">0.00</strong></div>
-            <div class="flex justify-between gap-2"><span>Chênh lệch hiện tại / mục tiêu:</span><strong id="gradDeltaNow" class="tabular-nums">0.00</strong></div>
-            <div class="flex justify-between gap-2"><span>Giới hạn học lại (5% QĐ 2018):</span><strong id="gradRetakeLimit" class="tabular-nums">≤ 10.5 TC</strong></div>
+          <div class="planner-banner-inner text-xs text-[#0f2a5c] bg-white/85 rounded-xl p-3 border border-blue-100 w-full md:w-auto md:min-w-[245px] space-y-1.5">
+            <div class="flex justify-between gap-3"><span>GPA tối đa ra trường:</span><strong id="gradMaxPossible" class="tabular-nums shrink-0">0.00</strong></div>
+            <div class="flex justify-between gap-3"><span>Chênh lệch mục tiêu:</span><strong id="gradDeltaNow" class="tabular-nums shrink-0">0.00</strong></div>
+            <div class="flex justify-between gap-3"><span>Giới hạn học lại:</span><strong id="gradRetakeLimit" class="tabular-nums shrink-0">≤ 10.5 TC</strong></div>
           </div>
         </div>
 
         <!-- Upcoming Semester-by-Semester Roadmap -->
         <div id="gradRoadmapSection" class="pt-3 border-t border-slate-200 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div>
-              <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
-                <i data-lucide="calendar-range" class="w-4 h-4 text-blue-600"></i>
-                <span>Lộ trình GPA từng học kỳ sắp tới</span>
-              </h3>
-              <p class="text-xs text-slate-500">Hiển thị chính xác mức GPA cần đạt ở mỗi kỳ còn lại. Bạn có thể sửa trực tiếp GPA hoặc số TC của bất kỳ kỳ nào để tự động cân đối các kỳ sau.</p>
+              <h3 class="text-sm font-bold text-slate-900">Lộ trình GPA từng học kỳ sắp tới</h3>
+              <p class="text-[11.5px] sm:text-xs text-slate-500 mt-0.5">Sửa trực tiếp GPA hoặc số TC của bất kỳ kỳ nào để tự động cân đối các kỳ sau.</p>
             </div>
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <div class="flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1">
-                <label for="gradCreditsPerSem" class="font-semibold text-slate-600">TB TC/kỳ:</label>
+            <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2 text-xs">
+              <div class="flex items-center justify-between sm:justify-start gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5">
+                <label for="gradCreditsPerSem" class="font-semibold text-slate-600 whitespace-nowrap">TB TC / kỳ:</label>
                 <input id="gradCreditsPerSem" type="number" min="6" max="28" step="1" value="14"
-                  class="w-12 bg-white border border-slate-200 rounded px-1 py-0.5 text-xs font-bold text-slate-900 text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                  class="w-16 bg-white border border-slate-200 rounded-lg px-2 py-1 text-xs font-bold text-slate-900 text-center tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-500" />
               </div>
-              <select id="gradSemsPerYear" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <select id="gradSemsPerYear" class="w-full sm:w-auto bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 sm:py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="3">3 học kỳ / năm (CTUMP)</option>
                 <option value="2">2 học kỳ / năm</option>
               </select>
-              <select id="gradStrategy" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <select id="gradStrategy" class="w-full sm:w-auto bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 sm:py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="even">Phân bổ đều các kỳ</option>
                 <option value="frontload">Bứt phá sớm (dễ dần về cuối)</option>
               </select>
               <button id="btnResetGradOverrides" type="button"
-                class="hidden px-2.5 py-1 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition">
+                class="hidden w-full sm:w-auto px-3 py-2 sm:py-1.5 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl transition">
                 Bỏ ghim tùy chỉnh
               </button>
             </div>
           </div>
 
-          <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <!-- Mobile Roadmap Cards (< md) -->
+          <div id="gradRoadmapMobileCards" class="md:hidden space-y-2.5"></div>
+
+          <!-- Desktop Roadmap Table (>= md) -->
+          <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-200">
             <table class="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 bg-slate-50">
@@ -3344,110 +3497,108 @@
       </div>
 
       <!-- Top Macro Planner Card -->
-      <div class="bg-white/95 rounded-2xl border border-blue-100/90 p-5 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="bg-white/95 rounded-2xl border border-blue-100/90 p-3.5 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
           <div>
-            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="compass" class="w-5 h-5 text-blue-600"></i>
-              <span>Lập kế hoạch GPA năm tới &amp; mục tiêu tích lũy</span>
-            </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Tính chính xác GPA cần đạt cho năm học tới (hoặc các tín chỉ còn lại) để đạt hạng tốt nghiệp mong muốn.</p>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Lập kế hoạch GPA năm tới &amp; mục tiêu tích lũy</h2>
+            <p class="text-[11.5px] sm:text-xs text-slate-500 mt-0.5">Tính GPA cần đạt cho năm học tới để chạm mức tích lũy mong muốn.</p>
           </div>
           <button id="btnSyncCurrentGpa" type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-blue-700 bg-[#eff6ff] hover:bg-blue-100 border border-blue-200 rounded-lg transition">
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 text-xs font-semibold text-blue-700 bg-[#eff6ff] hover:bg-blue-100 border border-blue-200 rounded-xl transition shrink-0">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
             <span>Lấy từ Bảng điểm hiện tại</span>
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
           <div>
-            <label for="planCurGpa" class="block text-xs font-semibold text-slate-600 mb-1">ĐTB Tích lũy hiện tại (Hệ 4)</label>
+            <label for="planCurGpa" class="block text-[11.5px] sm:text-xs font-semibold text-slate-600 mb-1">ĐTBTL hiện tại (Hệ 4)</label>
             <input id="planCurGpa" type="number" step="0.01" min="0" max="4" value="3.15"
               class="w-full px-3 py-2 text-sm font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label for="planCurCredits" class="block text-xs font-semibold text-slate-600 mb-1">Số tín chỉ đã tính GPA</label>
+            <label for="planCurCredits" class="block text-[11.5px] sm:text-xs font-semibold text-slate-600 mb-1">TC đã tính GPA</label>
             <input id="planCurCredits" type="number" step="1" min="0" max="300" value="60"
               class="w-full px-3 py-2 text-sm font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label for="planNextCredits" class="block text-xs font-semibold text-slate-600 mb-1">Số tín chỉ dự kiến năm tới</label>
+            <label for="planNextCredits" class="block text-[11.5px] sm:text-xs font-semibold text-slate-600 mb-1">TC dự kiến năm tới</label>
             <input id="planNextCredits" type="number" step="1" min="1" max="120" value="32"
               class="w-full px-3 py-2 text-sm font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label for="planTargetGpa" class="block text-xs font-semibold text-slate-600 mb-1">Mục tiêu ĐTBTL sau năm tới</label>
-            <div class="flex gap-1.5">
-              <input id="planTargetGpa" type="number" step="0.01" min="0" max="4" value="3.30"
-                class="w-full px-3 py-2 text-sm font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
-            </div>
-            <div class="flex flex-wrap gap-1 mt-1.5">
-              <button type="button" data-target-preset="3.60" class="plan-preset px-2 py-0.5 text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-md border border-emerald-200">Xuất sắc (3.6)</button>
-              <button type="button" data-target-preset="3.20" class="plan-preset px-2 py-0.5 text-[11px] font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-md border border-blue-200">Giỏi (3.2)</button>
-              <button type="button" data-target-preset="2.50" class="plan-preset px-2 py-0.5 text-[11px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-md border border-amber-200">Khá (2.5)</button>
-            </div>
+            <label for="planTargetGpa" class="block text-[11.5px] sm:text-xs font-semibold text-slate-600 mb-1">Mục tiêu ĐTBTL mới</label>
+            <input id="planTargetGpa" type="number" step="0.01" min="0" max="4" value="3.30"
+              class="w-full px-3 py-2 text-sm font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="col-span-2 lg:col-span-4 flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-semibold text-slate-500 mr-1">Chọn nhanh mục tiêu:</span>
+            <button type="button" data-target-preset="3.60" class="plan-preset px-2.5 py-1 text-[11px] font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 rounded-lg border border-emerald-200">Xuất sắc (3.6)</button>
+            <button type="button" data-target-preset="3.20" class="plan-preset px-2.5 py-1 text-[11px] font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 rounded-lg border border-blue-200">Giỏi (3.2)</button>
+            <button type="button" data-target-preset="2.50" class="plan-preset px-2.5 py-1 text-[11px] font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-lg border border-amber-200">Khá (2.5)</button>
           </div>
         </div>
 
         <!-- Macro Planner Result Banner -->
-        <div id="macroPlanResult" class="rounded-2xl p-4 bg-[#eff6ff] border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="macroPlanResult" class="planner-banner-box rounded-2xl p-3.5 sm:p-4 bg-[#eff6ff] border border-blue-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <div class="text-xs font-semibold text-[#133470] uppercase tracking-wide">GPA trung bình năm tới cần đạt</div>
-            <div class="mt-1 flex items-baseline gap-2.5">
-              <span id="planRequiredNextGpa" class="text-3xl font-extrabold text-[#0f2a5c] tabular-nums">3.58</span>
+            <div class="text-[11px] sm:text-xs font-semibold text-[#133470] uppercase tracking-wide">GPA trung bình năm tới cần đạt</div>
+            <div class="mt-1 flex flex-wrap items-baseline gap-2">
+              <span id="planRequiredNextGpa" class="text-2xl sm:text-3xl font-extrabold text-[#0f2a5c] tabular-nums">3.58</span>
               <span id="planRequiredNextRank" class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-white text-[#133470] border border-blue-200">Giỏi</span>
             </div>
-            <p id="planRequiredHint" class="text-xs text-[#133470] mt-1">Cần đạt trung bình khoảng 3.58 hệ 4 trong 32 tín chỉ tới.</p>
+            <p id="planRequiredHint" class="text-xs text-[#133470] mt-1 leading-relaxed">Cần đạt trung bình khoảng 3.58 hệ 4 trong 32 tín chỉ tới.</p>
           </div>
-          <div class="text-xs text-[#0f2a5c] bg-white/80 rounded-xl p-3 border border-blue-100 w-full sm:w-auto sm:min-w-[210px] space-y-1">
-            <div class="flex justify-between"><span>Tổng điểm tích lũy cần:</span><strong id="planPointsNeeded" class="tabular-nums">0</strong></div>
-            <div class="flex justify-between"><span>Mức tối đa có thể đạt:</span><strong id="planMaxPossible" class="tabular-nums">0.00</strong></div>
+          <div class="planner-banner-inner text-xs text-[#0f2a5c] bg-white/85 rounded-xl p-3 border border-blue-100 w-full md:w-auto md:min-w-[225px] space-y-1.5">
+            <div class="flex justify-between gap-3"><span>Tổng điểm tích lũy cần:</span><strong id="planPointsNeeded" class="tabular-nums">0</strong></div>
+            <div class="flex justify-between gap-3"><span>Mức tối đa có thể đạt:</span><strong id="planMaxPossible" class="tabular-nums">0.00</strong></div>
           </div>
         </div>
       </div>
 
       <!-- Semester & Course Level Target Planner -->
-      <div class="bg-white/95 rounded-2xl border border-blue-100/90 p-5 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-white/95 rounded-2xl border border-blue-100/90 p-3.5 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Phân bổ mục tiêu từng Học kỳ &amp; từng Môn học</h2>
-            <p class="text-xs text-slate-500">Chọn điểm chữ mục tiêu (A/B/C/D) cho các môn dự kiến hoặc để hệ thống gợi ý phân bổ tối ưu.</p>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">Phân bổ mục tiêu từng Học kỳ &amp; Môn học</h2>
+            <p class="text-[11.5px] sm:text-xs text-slate-500 mt-0.5">Chọn điểm chữ mục tiêu (A/B/C/D) hoặc để hệ thống gợi ý phân bổ tự động.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="planSemesterSelect" class="text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
+          <div class="grid grid-cols-1 sm:flex items-center gap-2 w-full md:w-auto">
+            <select id="planSemesterSelect" class="w-full sm:w-auto text-xs sm:text-sm font-medium bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 sm:py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
             <button id="btnAutoDistribute" type="button"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-xl shadow-sm transition">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 text-xs sm:text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-xl shadow-sm transition shrink-0">
               <span>Tự động gợi ý A/B/C</span>
             </button>
           </div>
         </div>
 
         <!-- Semester Target Summary -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-            <div class="text-xs text-slate-500 font-medium">GPA dự kiến học kỳ đang chọn</div>
-            <div class="mt-1 flex items-baseline gap-2">
-              <span id="planSemProjectedGpa" class="text-2xl font-extrabold text-slate-900 tabular-nums">0.00</span>
-              <span id="planSemProjectedRank" class="text-xs font-bold text-blue-700">—</span>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="text-[11px] sm:text-xs text-slate-500 font-medium">GPA dự kiến học kỳ</div>
+            <div class="mt-1 flex flex-wrap items-baseline gap-1.5">
+              <span id="planSemProjectedGpa" class="text-xl sm:text-2xl font-extrabold text-slate-900 tabular-nums">0.00</span>
+              <span id="planSemProjectedRank" class="text-[11px] sm:text-xs font-bold text-blue-700">—</span>
             </div>
           </div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-            <div class="text-xs text-slate-500 font-medium">ĐTBTL mới sau học kỳ này</div>
-            <div class="mt-1 flex items-baseline gap-2">
-              <span id="planNewCumGpa" class="text-2xl font-extrabold text-blue-700 tabular-nums">0.00</span>
-              <span id="planNewCumRank" class="text-xs font-bold text-slate-600">—</span>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="text-[11px] sm:text-xs text-slate-500 font-medium">ĐTBTL sau học kỳ này</div>
+            <div class="mt-1 flex flex-wrap items-baseline gap-1.5">
+              <span id="planNewCumGpa" class="text-xl sm:text-2xl font-extrabold text-blue-700 tabular-nums">0.00</span>
+              <span id="planNewCumRank" class="text-[11px] sm:text-xs font-bold text-slate-600">—</span>
             </div>
           </div>
-          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
-            <div class="text-xs text-slate-500 font-medium">Số môn mục tiêu trong kỳ</div>
+          <div class="col-span-2 sm:col-span-1 rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <div class="text-[11px] sm:text-xs text-slate-500 font-medium">Phân bổ mục tiêu trong kỳ</div>
             <div id="planSemGradeMix" class="mt-1.5 text-sm font-bold text-slate-800 tabular-nums">—</div>
           </div>
         </div>
 
-        <!-- Course Target Table -->
-        <div class="overflow-x-auto">
+        <!-- Mobile Course Target Cards (< md) -->
+        <div id="planCourseMobileCards" class="md:hidden space-y-2.5"></div>
+
+        <!-- Desktop Course Target Table (>= md) -->
+        <div class="hidden md:block overflow-x-auto rounded-xl border border-slate-200">
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500 bg-slate-50">
@@ -3470,7 +3621,7 @@
     <section id="tab-mcq" class="hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Left Input Panel -->
-        <div class="lg:col-span-5 bg-white/95 rounded-2xl border border-blue-100/90 p-5 shadow-sm space-y-4">
+        <div class="lg:col-span-5 bg-white/95 rounded-2xl border border-blue-100/90 p-3.5 sm:p-5 shadow-sm space-y-4">
           <div class="flex items-center gap-3">
             <img data-sticker="stethoscope_check" alt="Tính điểm thi" class="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 binmed-sticker" />
             <div>
@@ -3544,7 +3695,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="mcqTargetCards"></div>
 
           <!-- Interactive What-If Simulator -->
-          <div class="bg-white/95 rounded-2xl border border-blue-100/90 p-5 shadow-sm space-y-3.5">
+          <div class="bg-white/95 rounded-2xl border border-blue-100/90 p-3.5 sm:p-5 shadow-sm space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-bold text-slate-900">Mô phỏng nhanh: Nếu làm sai / đúng bao nhiêu câu?</h3>
@@ -3780,9 +3931,9 @@
               </div>
 
               <div class="hunter-box">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
                   <h3 style="font-size:13.5px;font-weight:800;">Mục tiêu học kỳ</h3>
-                  <span id="hunterActiveSemPill" class="hunter-pill">Hiện tại</span>
+                  <select id="hunterSemSelect" class="hunter-sem-select" aria-label="Chọn học kỳ mục tiêu"></select>
                 </div>
                 <div id="hunterSeasonQuestsList" style="display:flex;flex-direction:column;gap:7px;"></div>
               </div>
@@ -4588,7 +4739,13 @@
                 class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-[#D2DEF2] rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
-              <label for="authLoginPass" class="block text-xs font-bold text-[#10285C] mb-1">Mật khẩu</label>
+              <div class="flex items-center justify-between mb-1">
+                <label for="authLoginPass" class="block text-xs font-bold text-[#10285C]">Mật khẩu</label>
+                <button id="btnForgotPassword" type="button"
+                  class="text-xs font-bold text-[#1553D6] hover:underline focus:outline-none">
+                  Quên mật khẩu?
+                </button>
+              </div>
               <input id="authLoginPass" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu tài khoản"
                 class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-[#D2DEF2] rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
@@ -4597,6 +4754,55 @@
               <i data-lucide="log-in" class="w-4 h-4"></i>
               <span>Đăng nhập &amp; Khôi phục tiến trình</span>
             </button>
+          </form>
+
+          <!-- Password Reset Form -->
+          <form id="authResetForm" class="hidden space-y-3">
+            <div class="flex items-center justify-between pb-1 border-b border-[#D2DEF2]">
+              <div class="text-xs sm:text-sm font-extrabold text-[#0A1A44]">Cấp lại mật khẩu</div>
+              <button id="btnBackToLoginFromReset" type="button"
+                class="text-xs font-bold text-[#1553D6] hover:underline">
+                ← Quay lại Đăng nhập
+              </button>
+            </div>
+
+            <!-- Step 1: Verify Account via 4 Security Fields -->
+            <div id="authResetStep1" class="space-y-3">
+              <div>
+                <label for="authResetUser" class="block text-xs font-bold text-[#10285C] mb-1">Email hoặc Tên đăng nhập</label>
+                <input id="authResetUser" type="text" autocomplete="username" placeholder="vd: bin.ctump@gmail.com"
+                  class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-[#D2DEF2] rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div class="pt-1 border-t border-[#D2DEF2]">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#3F5380] mb-2">Xác minh 4 thông tin bảo mật</div>
+                <div id="authResetSecurityMount"></div>
+              </div>
+              <button id="btnAuthResetVerify" type="button" class="binmed-btn-primary w-full py-2.5 text-sm font-bold">
+                Xác minh &amp; Tiếp tục
+              </button>
+            </div>
+
+            <!-- Step 2: Set New Password -->
+            <div id="authResetStep2" class="hidden space-y-3">
+              <div id="authResetVerifiedBox" class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 font-semibold"></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="authResetNewPass" class="block text-xs font-bold text-[#10285C] mb-1">Mật khẩu mới (≥ 4 ký tự)</label>
+                  <input id="authResetNewPass" type="password" minlength="4" autocomplete="new-password" placeholder="••••••"
+                    class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-[#D2DEF2] rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+                <div>
+                  <label for="authResetNewPass2" class="block text-xs font-bold text-[#10285C] mb-1">Nhập lại mật khẩu mới</label>
+                  <input id="authResetNewPass2" type="password" minlength="4" autocomplete="new-password" placeholder="••••••"
+                    class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-[#D2DEF2] rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+              </div>
+              <button id="btnAuthResetConfirm" type="submit" class="binmed-btn-primary w-full py-2.5 text-sm font-bold">
+                Cấp lại mật khẩu &amp; Đăng nhập
+              </button>
+            </div>
+
+            <div id="authResetError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
           </form>
 
           <!-- Register Form -->
@@ -4656,6 +4862,10 @@
                 <input id="authRegPass2" type="password" required minlength="4" autocomplete="new-password" placeholder="••••••"
                   class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-[#D2DEF2] rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
               </div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F8FAFF] border border-[#D2DEF2] space-y-2.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#1553D6]">4 Thông tin khôi phục mật khẩu (Bắt buộc)</div>
+              <div id="authRegSecurityMount"></div>
             </div>
             <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#F2F7FF] border border-[#D2DEF2] cursor-pointer">
               <input id="authRegKeepCurrent" type="checkbox" checked class="mt-0.5 rounded border-blue-300 text-blue-600 focus:ring-blue-500" />
@@ -4755,6 +4965,18 @@
               </button>
             </form>
 
+            <form id="authEditSecurityForm" class="space-y-2.5 p-3.5 rounded-xl bg-slate-50/80 border border-slate-200">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold text-[#0A1A44]">Thông tin bảo mật khôi phục mật khẩu</div>
+                <span id="authProfileSecBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Đã cài</span>
+              </div>
+              <div id="authProfileSecurityMount"></div>
+              <div id="authProfileSecError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+              <button type="submit" class="px-3.5 py-2 text-xs font-bold text-white bg-[#1F6FFF] hover:bg-[#0B3DDB] rounded-xl transition">
+                Lưu thông tin bảo mật
+              </button>
+            </form>
+
             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
               <button id="btnAuthSwitchAccount" type="button"
                 class="px-3.5 py-2 text-xs font-bold text-[#10285C] bg-[#F4F8FF] hover:bg-[#EAF4FF] border border-[#D2DEF2] rounded-xl inline-flex items-center gap-1.5 transition">
@@ -4808,6 +5030,26 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Blocking Modal: Legacy Accounts Must Complete 4 Security Fields -->
+  <div id="legacySecurityModal" class="hidden fixed inset-0 z-[65] bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="legacy-card bg-white rounded-2xl border border-[#D2DEF2] shadow-2xl w-full max-w-lg max-h-[92dvh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-gradient-to-r from-[#0A1A44] via-[#0B3DDB] to-[#1F6FFF] text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm sm:text-base font-extrabold leading-tight">Bổ sung thông tin bảo mật</h3>
+          <p class="text-[11px] text-blue-100 mt-0.5">Bắt buộc hoàn tất 4 mục để tự lấy lại mật khẩu sau này</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amber-400/20 text-amber-200 border border-amber-300/40 shrink-0">Bắt buộc</span>
+      </div>
+      <form id="legacySecurityForm" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1">
+        <div id="legacySecurityMount"></div>
+        <div id="legacySecurityError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></div>
+        <button type="submit" class="binmed-btn-primary w-full py-2.5 text-sm font-extrabold">
+          Lưu bảo mật &amp; Tiếp tục
+        </button>
+      </form>
     </div>
   </div>
 
@@ -6722,7 +6964,50 @@
                   </button>
                 </div>
               </div>
-              <div class="overflow-x-auto">
+              <!-- Mobile Course Cards (< md) -->
+              <div class="md:hidden p-2.5 space-y-2">
+                ${courses.length ? courses.map(course => {
+                  const res = calcCourseResult(course);
+                  const sg = getCourseSpecialGrade(course);
+                  const regWarns = getCourseRegWarnings(course, res);
+                  const compSummary = (sg === 'R')
+                    ? '<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-teal-50 text-[11px] text-teal-700 border border-teal-200 font-semibold">Miễn học / Công nhận TC</span>'
+                    : course.components.map(c => `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 text-[11px] text-slate-700">${escapeHtml(c.name)} (${c.weight}%): <strong class="tabular-nums">${formatScoreByReg(c.score)}</strong></span>`).join(' ');
+                  const warnHtml = regWarns.length ? `<div class="flex flex-wrap gap-1 mt-1">${regWarns.map(w => {
+                    const cls = w.level === 'danger' ? 'bg-rose-50 text-rose-700 border-rose-200' : (w.level === 'warn' ? 'bg-amber-50 text-amber-800 border-amber-200' : 'bg-sky-50 text-sky-700 border-sky-200');
+                    return `<span class="inline-flex items-center px-1.5 py-0.5 rounded border text-[10.5px] font-bold ${cls}">${escapeHtml(w.text)}</span>`;
+                  }).join('')}</div>` : '';
+                  const gradeClass = res.letter ? `grade-${res.letter}` : 'grade-NA';
+                  const gradeText = res.letter || 'Chưa thi';
+                  return `
+                    <div data-course-id="${course.id}" data-semester-id="${sem.id}" class="mobile-course-card rounded-xl border border-slate-200 bg-white p-3 space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0 flex-1">
+                          <div class="text-sm font-bold text-slate-900 leading-snug break-words">${escapeHtml(course.name)}</div>
+                          <div class="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500 tabular-nums">
+                            <span class="px-1.5 py-0.5 rounded bg-[#eff6ff] text-blue-700 font-bold">${course.credits} TC</span>
+                            <span>Tỷ lệ ${escapeHtml(res.ratioLabel)}</span>
+                            <span>·</span>
+                            <span>Hệ 10: <strong class="text-slate-800">${res.score10 !== null ? formatScoreByReg(res.score10) : '—'}</strong></span>
+                            <span>·</span>
+                            <span>Hệ 4: <strong class="text-slate-800">${res.gpa4 !== null ? res.gpa4.toFixed(0) : '—'}</strong></span>
+                          </div>
+                        </div>
+                        <button type="button" data-quick-grade="${course.id}" title="Chạm để chấm/sửa điểm nhanh"
+                          class="grade-badge ${gradeClass} cursor-pointer shrink-0">${gradeText}</button>
+                      </div>
+                      <div class="flex flex-wrap gap-1">${compSummary}</div>
+                      ${warnHtml}
+                      <div class="flex items-center justify-end gap-1.5 pt-1.5 border-t border-slate-100">
+                        <button type="button" onclick="openMcqForCourse('${course.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-blue-700 bg-[#eff6ff] rounded-lg">Tính câu</button>
+                        <button type="button" onclick="openCourseModal('${course.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-slate-700 bg-slate-100 rounded-lg">Sửa</button>
+                        <button type="button" onclick="deleteCourse('${course.id}')" class="px-2.5 py-1 text-[11px] font-semibold text-rose-600 bg-rose-50 rounded-lg">Xóa</button>
+                      </div>
+                    </div>`;
+                }).join('') : `<div class="py-5 text-center text-xs text-slate-400">${q ? 'Không có môn khớp từ khóa trong kỳ này.' : 'Chưa có học phần nào trong kỳ này.'}</div>`}
+              </div>
+              <!-- Desktop Course Table (>= md) -->
+              <div class="hidden md:block overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs sm:text-sm">
                   <thead>
                     <tr class="border-b border-slate-100 text-[11px] uppercase tracking-wider text-slate-400">
@@ -7106,6 +7391,7 @@
     function renderGraduationRoadmap(goal, stats) {
       const items = buildGraduationRoadmap(goal, stats);
       const tbody = document.getElementById('gradRoadmapTableBody');
+      const mobileWrap = document.getElementById('gradRoadmapMobileCards');
       const previewEl = document.getElementById('dashGradRoadmapPreview');
       const resetBtn = document.getElementById('btnResetGradOverrides');
 
@@ -7122,6 +7408,7 @@
 
       if (!items.length) {
         tbody.innerHTML = `<tr><td colspan="6" class="py-5 text-center text-xs text-slate-400">Bạn đã hoàn thành đủ ${goal.totalProgramCredits} TC tính GPA trong chương trình.</td></tr>`;
+        if (mobileWrap) mobileWrap.innerHTML = `<div class="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">Bạn đã hoàn thành đủ ${goal.totalProgramCredits} TC tính GPA trong chương trình.</div>`;
         previewEl.innerHTML = `<span class="text-emerald-700 font-semibold">Đã hoàn thành đủ ${goal.totalProgramCredits} TC tính GPA.</span>`;
         return;
       }
@@ -7145,7 +7432,8 @@
         }).join('') +
         (moreCount > 0 ? `<span class="text-slate-400 font-medium">+${moreCount} HK nữa</span>` : '');
 
-      // Render full interactive roadmap table in Planner tab
+      // Render full interactive roadmap (Desktop Table + Mobile Cards)
+      const mobileCards = [];
       tbody.innerHTML = items.map(it => {
         const isOver = it.displayGpa > 4.001;
         const rk = isOver
@@ -7171,23 +7459,69 @@
         const tagCls = it.isExisting
           ? 'bg-[#eff6ff] text-blue-700 border-blue-200'
           : 'bg-slate-100 text-slate-600 border-slate-200';
+        const isPinned = (it.pinnedGpa !== null || it.pinnedCredits);
+        const gpaInputCls = isOver
+          ? 'bg-rose-50 border-rose-300 text-rose-700'
+          : it.pinnedGpa !== null
+            ? 'bg-amber-50 border-amber-300 text-amber-900'
+            : 'bg-[#eff6ff] border-blue-200 text-[#0f2a5c]';
+
+        mobileCards.push(`
+          <div class="mobile-plan-card rounded-xl border border-slate-200 bg-white p-3 space-y-2.5 shadow-2xs ${isPinned ? 'pinned bg-amber-50/30 border-amber-200' : ''}">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(it.label)}</div>
+                <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded border text-[10px] font-semibold ${tagCls}">${escapeHtml(it.tag)}</span>
+              </div>
+              <div class="shrink-0">
+                ${isPinned
+                  ? `<button type="button" onclick="clearGradRoadmapPin('${it.key}')" class="px-2.5 py-1 text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg">Bỏ ghim</button>`
+                  : `<span class="px-2 py-0.5 rounded-full text-[10.5px] font-semibold bg-slate-100 text-slate-500">Tự động</span>`}
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">TC tính GPA</label>
+                <input type="number" min="1" max="40" step="1" value="${it.credits}"
+                  onchange="setGradRoadmapCredits('${it.key}', this.value)"
+                  class="w-full px-2.5 py-1.5 text-center font-bold tabular-nums bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-1">GPA kỳ này cần</label>
+                <input type="number" min="0" max="4" step="0.05" value="${Math.min(4.0, it.displayGpa).toFixed(2)}"
+                  onchange="setGradRoadmapGpa('${it.key}', this.value)"
+                  class="w-full px-2.5 py-1.5 text-center font-extrabold tabular-nums rounded-xl border focus:outline-none focus:ring-2 focus:ring-blue-500 ${gpaInputCls}" />
+                ${isOver ? `<div class="text-[10.5px] font-bold text-rose-600 mt-0.5 text-center">Thực tế cần ${it.displayGpa.toFixed(2)}</div>` : ''}
+              </div>
+            </div>
+            <div class="mobile-plan-subbox flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+              <div class="min-w-0">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${rk.cls}">${rk.label}</span>
+                <div class="text-[11px] text-slate-500 mt-1 tabular-nums">${mixText}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-[10.5px] text-slate-500">ĐTBTL sau kỳ</div>
+                <div class="text-sm font-extrabold tabular-nums ${reachedTarget ? 'text-emerald-700' : 'text-slate-900'}">${it.cumGpaAfter.toFixed(2)} <span class="text-[10.5px] font-medium text-slate-400">(${it.cumCreditsAfter} TC)</span></div>
+              </div>
+            </div>
+          </div>`);
 
         return `
           <tr class="hover:bg-slate-50/80 transition ${it.pinnedGpa !== null ? 'bg-amber-50/30' : ''}">
             <td class="py-2.5 px-3">
               <div class="font-semibold text-slate-900">${escapeHtml(it.label)}</div>
-              <span class="inline-block mt-0.5 px-1.5 py-0.2 rounded border text-[10px] font-semibold ${tagCls}">${escapeHtml(it.tag)}</span>
+              <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded border text-[10px] font-semibold ${tagCls}">${escapeHtml(it.tag)}</span>
             </td>
             <td class="py-2.5 px-2 text-center">
               <input type="number" min="1" max="40" step="1" value="${it.credits}"
                 onchange="setGradRoadmapCredits('${it.key}', this.value)"
-                class="w-14 px-1.5 py-1 text-center text-xs font-bold tabular-nums bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                class="w-16 px-1.5 py-1 text-center text-xs font-bold tabular-nums bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </td>
             <td class="py-2.5 px-3 text-center">
               <div class="inline-flex items-center gap-1">
                 <input type="number" min="0" max="4" step="0.05" value="${Math.min(4.0, it.displayGpa).toFixed(2)}"
                   onchange="setGradRoadmapGpa('${it.key}', this.value)"
-                  class="w-18 px-2 py-1 text-center text-xs sm:text-sm font-extrabold tabular-nums rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500 ${isOver ? 'bg-rose-50 border-rose-300 text-rose-700' : it.pinnedGpa !== null ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-[#eff6ff] border-blue-200 text-[#0f2a5c]'}" />
+                  class="w-20 px-2 py-1 text-center text-xs sm:text-sm font-extrabold tabular-nums rounded-lg border focus:outline-none focus:ring-2 focus:ring-blue-500 ${gpaInputCls}" />
               </div>
               ${isOver ? `<div class="text-[10px] font-bold text-rose-600 mt-0.5">Thực tế cần ${it.displayGpa.toFixed(2)}</div>` : ''}
             </td>
@@ -7200,12 +7534,13 @@
               <div class="text-[10px] text-slate-400 tabular-nums">${it.cumCreditsAfter} TC tích lũy</div>
             </td>
             <td class="py-2.5 px-2 text-right whitespace-nowrap">
-              ${(it.pinnedGpa !== null || it.pinnedCredits)
+              ${isPinned
                 ? `<button type="button" onclick="clearGradRoadmapPin('${it.key}')" class="px-2 py-1 text-[11px] font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition">Đã ghim · Bỏ</button>`
                 : `<span class="text-[11px] font-medium text-slate-400">Tự động</span>`}
             </td>
           </tr>`;
       }).join('');
+      if (mobileWrap) mobileWrap.innerHTML = mobileCards.join('');
     }
 
     function renderGraduationGoal() {
@@ -7441,10 +7776,12 @@
     function renderSemesterPlanner() {
       const semId = document.getElementById('planSemesterSelect').value;
       const tbody = document.getElementById('planCourseTableBody');
+      const mobileWrap = document.getElementById('planCourseMobileCards');
       const courses = state.courses.filter(c => c.semesterId === semId && !c.isCondition);
 
       if (!courses.length) {
         tbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-xs text-slate-400">Học kỳ này chưa có học phần tính GPA. Hãy thêm môn ở tab Bảng điểm.</td></tr>';
+        if (mobileWrap) mobileWrap.innerHTML = '<div class="rounded-xl border border-dashed border-slate-200 p-4 text-center text-xs text-slate-400">Học kỳ này chưa có học phần tính GPA. Hãy thêm môn ở tab Bảng điểm.</div>';
         document.getElementById('planSemProjectedGpa').textContent = '0.00';
         document.getElementById('planSemProjectedRank').textContent = '—';
         document.getElementById('planNewCumGpa').textContent = '0.00';
@@ -7455,6 +7792,7 @@
 
       let semCr = 0, semPts = 0;
       const mix = { A: 0, B: 0, C: 0, D: 0 };
+      const mobileCards = [];
 
       tbody.innerHTML = courses.map(c => {
         const res = calcCourseResult(c);
@@ -7475,6 +7813,43 @@
             reqHtml = `<span class="text-slate-500 text-xs">Cần tổng ≥ ${req.threshold.toFixed(1)}</span>`;
           }
         }
+
+        mobileCards.push(`
+          <div class="mobile-plan-card rounded-xl border border-slate-200 bg-white p-3 space-y-2.5 shadow-2xs">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(c.name)}</div>
+                ${res.isComplete ? `<div class="text-[11px] text-slate-500 mt-0.5">Điểm hiện có: <strong>${res.letter}</strong></div>` : ''}
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#eff6ff] text-blue-700 border border-blue-200 shrink-0 tabular-nums">${c.credits} TC</span>
+            </div>
+            <div class="mobile-plan-subbox grid grid-cols-3 gap-2 rounded-lg bg-slate-50 border border-slate-200/80 p-2 text-center">
+              <div>
+                <div class="text-[10px] text-slate-500">Tỷ lệ</div>
+                <div class="text-xs font-bold tabular-nums">${escapeHtml(res.ratioLabel)}</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500">Quá trình</div>
+                <div class="text-xs font-bold tabular-nums">${res.processAvg !== null ? res.processAvg.toFixed(1) : '—'}</div>
+              </div>
+              <div>
+                <div class="text-[10px] text-slate-500">Cần thi KTHP</div>
+                <div class="text-xs">${reqHtml}</div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <div class="grid grid-cols-4 flex-1 rounded-xl border border-slate-200 overflow-hidden bg-slate-50">
+                ${['A', 'B', 'C', 'D'].map(lt => `
+                  <button type="button" onclick="setCourseTargetGrade('${c.id}', '${lt}')"
+                    class="py-2 text-xs font-extrabold transition ${target === lt ? 'bg-blue-700 text-white' : 'text-slate-600 hover:bg-slate-200'}">${lt}</button>
+                `).join('')}
+              </div>
+              <button type="button" onclick="openMcqForCourse('${c.id}')"
+                class="inline-flex items-center justify-center gap-1 px-3 py-2 text-xs font-bold text-blue-700 bg-[#eff6ff] hover:bg-blue-100 border border-blue-200 rounded-xl shrink-0">
+                <span>Tính câu</span>
+              </button>
+            </div>
+          </div>`);
 
         return `
           <tr class="hover:bg-slate-50">
@@ -7502,6 +7877,7 @@
             </td>
           </tr>`;
       }).join('');
+      if (mobileWrap) mobileWrap.innerHTML = mobileCards.join('');
 
       const semGpa = semCr > 0 ? round2(semPts / semCr) : 0;
       const semRank = gpa4ToRank(semGpa);
@@ -7646,24 +8022,24 @@
 
       const container = document.getElementById('mcqComponentInputs');
       container.innerHTML = mcqState.components.map((comp, idx) => `
-        <div class="grid grid-cols-12 gap-1.5 items-center">
+        <div class="grid grid-cols-12 gap-2 sm:gap-1.5 items-center p-2 sm:p-0 rounded-xl sm:rounded-none bg-slate-50/70 sm:bg-transparent border border-slate-200/70 sm:border-0">
           <input type="text" value="${escapeHtml(comp.name)}" data-mcq-idx="${idx}" data-mcq-field="name"
-            class="col-span-5 px-2.5 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500" />
-          <div class="col-span-3 relative">
+            class="col-span-12 sm:col-span-5 px-2.5 py-1.5 text-xs bg-white sm:bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500" />
+          <div class="col-span-5 sm:col-span-3 relative">
             <input type="number" min="0" max="100" step="5" value="${comp.weight}" data-mcq-idx="${idx}" data-mcq-field="weight"
-              class="w-full pl-2 pr-6 py-1.5 text-xs font-semibold tabular-nums bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500" />
-            <span class="absolute right-2 top-1.5 text-[11px] text-slate-400">%</span>
+              class="w-full pl-2.5 pr-6 py-1.5 text-xs font-semibold tabular-nums bg-white sm:bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500" />
+            <span class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] text-slate-400">%</span>
           </div>
           ${comp.isFinal ? `
-            <div class="col-span-3 text-center text-[11px] font-bold text-blue-700 bg-[#eff6ff] border border-blue-200 rounded-lg py-1.5">Cột Thi</div>
+            <div class="col-span-6 sm:col-span-3 text-center text-xs sm:text-[11px] font-bold text-blue-700 bg-[#eff6ff] border border-blue-200 rounded-lg py-1.5">Cột Thi</div>
           ` : `
             <input type="number" min="0" max="10" step="0.1" value="${comp.score ?? 8.0}" data-mcq-idx="${idx}" data-mcq-field="score" placeholder="Điểm"
-              class="col-span-3 px-2 py-1.5 text-xs font-bold tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500" />
+              class="col-span-6 sm:col-span-3 px-2.5 py-1.5 text-xs font-bold tabular-nums bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-1 focus:ring-blue-500" />
           `}
           <div class="col-span-1 text-right">
             ${!comp.isFinal && mcqState.components.length > 2 ? `
-              <button type="button" onclick="removeMcqComponent(${idx})" class="p-1 text-slate-400 hover:text-rose-600 rounded">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              <button type="button" onclick="removeMcqComponent(${idx})" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg">
+                <i data-lucide="x" class="w-4 h-4 sm:w-3.5 sm:h-3.5"></i>
               </button>
             ` : ''}
           </div>
@@ -9092,6 +9468,8 @@
           studentId: account.studentId || '',
           avatar: account.avatar || '',
           passwordHash: account.passwordHash || '',
+          security: account.security || state.accountSecurity || null,
+          lastUniverseDate: account.lastUniverseDate || state.lastUniverseDate || null,
           createdAt: account.createdAt || nowIso,
           updatedAt: nowIso,
           revision: nextRev,
@@ -9166,6 +9544,23 @@
             if (!silent) showToast('Chưa có bản lưu trên Cloud — hãy bấm "Đẩy lên Cloud".', 'info');
           }
           return false;
+        }
+        // Sync security & daily universe date from Cloud if present
+        if (data && (data.security || data.lastUniverseDate)) {
+          const accsSync = getStoredAccounts();
+          const sIdx = accsSync.findIndex(a => a.id === account.id);
+          let accChanged = false;
+          if (data.security && sIdx >= 0 && !accsSync[sIdx].security) {
+            accsSync[sIdx].security = data.security;
+            accChanged = true;
+          }
+          if (data.lastUniverseDate && sIdx >= 0) {
+            if (!accsSync[sIdx].lastUniverseDate || data.lastUniverseDate > accsSync[sIdx].lastUniverseDate) {
+              accsSync[sIdx].lastUniverseDate = data.lastUniverseDate;
+              accChanged = true;
+            }
+          }
+          if (accChanged) saveStoredAccounts(accsSync);
         }
         const localPayload = loadAccountPayload(account.id);
         const localRev = (localPayload && typeof localPayload.revision === 'number') ? localPayload.revision : 0;
@@ -9395,6 +9790,15 @@
         setEl('authStatGpa', stats.gpa4 !== null ? stats.gpa4.toFixed(2) : '—');
         setEl('authStatSavedAt', formatShortTime(acc.lastSavedAt));
 
+        const secObj = getEffectiveAccountSecurity(acc);
+        const secBadge = document.getElementById('authProfileSecBadge');
+        if (secBadge) {
+          secBadge.textContent = isValidSecurityObj(secObj) ? 'Đã cài' : 'Chưa cài';
+          secBadge.className = isValidSecurityObj(secObj)
+            ? 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200'
+            : 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200';
+        }
+        mountSecurityFields('authProfileSecurityMount', 'prof', secObj);
         const editName = document.getElementById('authEditName');
         const editSid = document.getElementById('authEditStudentId');
         const cloudUrlInp = document.getElementById('authCloudUrl');
@@ -9415,14 +9819,21 @@
 
     function setAuthOutMode(mode) {
       const isReg = mode === 'register';
+      const isReset = mode === 'reset';
       const tabL = document.getElementById('authTabLogin');
       const tabR = document.getElementById('authTabRegister');
       const formL = document.getElementById('authLoginForm');
       const formR = document.getElementById('authRegisterForm');
+      const formReset = document.getElementById('authResetForm');
       document.getElementById('authLoginError')?.classList.add('hidden');
       document.getElementById('authRegError')?.classList.add('hidden');
-      if (formL) formL.classList.toggle('hidden', isReg);
+      document.getElementById('authResetError')?.classList.add('hidden');
+      if (formL) formL.classList.toggle('hidden', isReg || isReset);
       if (formR) formR.classList.toggle('hidden', !isReg);
+      if (formReset) formReset.classList.toggle('hidden', !isReset);
+      if (isReg && !document.getElementById('reg_friends')) {
+        mountSecurityFields('authRegSecurityMount', 'reg', null);
+      }
       if (tabL) {
         tabL.className = isReg
           ? 'py-2 text-xs sm:text-sm font-bold rounded-lg text-[#3F5380] hover:text-[#1553D6] transition'
@@ -9508,10 +9919,206 @@
       syncAuthGateLockUI();
     }
 
+    const BINMED_SECURITY_COLORS = [
+      { id: 'do',         label: 'Đỏ',         hex: '#EF4444' },
+      { id: 'cam',        label: 'Cam',        hex: '#F97316' },
+      { id: 'vang',       label: 'Vàng',       hex: '#EAB308' },
+      { id: 'xanh_la',    label: 'Xanh lá',    hex: '#10B981' },
+      { id: 'xanh_duong', label: 'Xanh dương', hex: '#2563EB' },
+      { id: 'tim',        label: 'Tím',        hex: '#8B5CF6' },
+      { id: 'hong',       label: 'Hồng',       hex: '#EC4899' },
+      { id: 'trang',      label: 'Trắng',      hex: '#F8FAFC' },
+      { id: 'den',        label: 'Đen',        hex: '#0F172A' },
+      { id: 'xam',        label: 'Xám',        hex: '#64748B' }
+    ];
+
+    function formatVNDateShort(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return 'dd/mm/yyyy';
+      const [y, m, d] = isoStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function getLocalTodayIso() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function isValidSecurityObj(sec) {
+      if (!sec || typeof sec !== 'object') return false;
+      return Boolean(
+        String(sec.friends || '').trim() &&
+        BINMED_SECURITY_COLORS.some(c => c.id === sec.color) &&
+        /^\d{4}$/.test(String(sec.mssv4 || '').trim()) &&
+        /^\d{4}-\d{2}-\d{2}$/.test(String(sec.dob || '').trim())
+      );
+    }
+
+    function getEffectiveAccountSecurity(acc) {
+      if (acc && isValidSecurityObj(acc.security)) return acc.security;
+      if (state && isValidSecurityObj(state.accountSecurity)) return state.accountSecurity;
+      return null;
+    }
+
+    function mountSecurityFields(containerId, prefix, initial = null) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const valFriends = (initial && initial.friends) ? String(initial.friends) : '';
+      const valColor = (initial && initial.color) ? String(initial.color) : '';
+      const valMssv4 = (initial && initial.mssv4) ? String(initial.mssv4) : '';
+      const valDob = (initial && initial.dob) ? String(initial.dob) : '';
+      const foundColor = BINMED_SECURITY_COLORS.find(c => c.id === valColor);
+
+      el.innerHTML = `
+        <div class="sec-grid">
+          <div class="sec-field">
+            <label class="sec-label" for="${prefix}_friends">1. Tên bạn thân / nhóm bạn</label>
+            <input id="${prefix}_friends" class="sec-input" type="text" placeholder="VD: An, Bình, Chi" />
+          </div>
+          <div class="sec-field">
+            <div class="sec-field-head">
+              <span class="sec-label">2. Màu sắc yêu thích (chọn cố định)</span>
+              <span class="sec-hint" id="${prefix}_colorLabel">${foundColor ? foundColor.label : 'Chưa chọn'}</span>
+            </div>
+            <input type="hidden" id="${prefix}_color" value="${valColor}" />
+            <div class="sec-color-grid" id="${prefix}_colorGrid">
+              ${BINMED_SECURITY_COLORS.map(c => `
+                <button type="button" class="sec-color-chip ${valColor === c.id ? 'selected' : ''}" data-color="${c.id}">
+                  <span class="sec-swatch" style="background:${c.hex};"></span>
+                  <span>${c.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="sec-two-col">
+            <div class="sec-field">
+              <div class="sec-field-head">
+                <label class="sec-label" for="${prefix}_mssv4">3. 4 số cuối MSSV</label>
+                <span class="sec-hint" id="${prefix}_mssvCount">${valMssv4.length}/4 số</span>
+              </div>
+              <input id="${prefix}_mssv4" class="sec-input" type="text" inputmode="numeric" maxlength="4" placeholder="VD: 0452" />
+            </div>
+            <div class="sec-field">
+              <div class="sec-field-head">
+                <label class="sec-label" for="${prefix}_dob">4. Ngày sinh</label>
+                <span class="sec-hint" id="${prefix}_dobDisplay">${formatVNDateShort(valDob)}</span>
+              </div>
+              <input id="${prefix}_dob" class="sec-input" type="date" />
+            </div>
+          </div>
+        </div>
+      `;
+
+      const fIn = document.getElementById(`${prefix}_friends`);
+      const mIn = document.getElementById(`${prefix}_mssv4`);
+      const dIn = document.getElementById(`${prefix}_dob`);
+      if (fIn) fIn.value = valFriends;
+      if (mIn) mIn.value = valMssv4;
+      if (dIn) dIn.value = valDob;
+
+      el.querySelectorAll(`#${prefix}_colorGrid .sec-color-chip`).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cid = btn.dataset.color;
+          const hiddenEl = document.getElementById(`${prefix}_color`);
+          if (hiddenEl) hiddenEl.value = cid;
+          const fc = BINMED_SECURITY_COLORS.find(c => c.id === cid);
+          const lbl = document.getElementById(`${prefix}_colorLabel`);
+          if (lbl) lbl.textContent = fc ? fc.label : '';
+          el.querySelectorAll(`#${prefix}_colorGrid .sec-color-chip`).forEach(b => b.classList.toggle('selected', b === btn));
+        });
+      });
+
+      if (mIn) {
+        mIn.addEventListener('input', () => {
+          mIn.value = mIn.value.replace(/\D/g, '').slice(0, 4);
+          const cnt = document.getElementById(`${prefix}_mssvCount`);
+          if (cnt) cnt.textContent = `${mIn.value.length}/4 số`;
+        });
+      }
+      if (dIn) {
+        dIn.addEventListener('input', () => {
+          const disp = document.getElementById(`${prefix}_dobDisplay`);
+          if (disp) disp.textContent = formatVNDateShort(dIn.value);
+        });
+      }
+    }
+
+    function readAndValidateSecurityFields(prefix) {
+      const friends = (document.getElementById(`${prefix}_friends`)?.value || '').trim();
+      const color = (document.getElementById(`${prefix}_color`)?.value || '').trim();
+      const mssv4 = (document.getElementById(`${prefix}_mssv4`)?.value || '').trim();
+      const dob = (document.getElementById(`${prefix}_dob`)?.value || '').trim();
+      if (!friends) return { ok: false, error: 'Vui lòng nhập tên bạn thân / nhóm bạn.' };
+      if (!BINMED_SECURITY_COLORS.some(c => c.id === color)) return { ok: false, error: 'Vui lòng chọn 1 màu sắc yêu thích từ danh sách cố định.' };
+      if (!/^\d{4}$/.test(mssv4)) return { ok: false, error: 'MSSV bắt buộc nhập đúng đủ 4 chữ số.' };
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dob)) return { ok: false, error: 'Vui lòng chọn ngày sinh hợp lệ (dd/mm/yyyy).' };
+      return { ok: true, data: { friends, color, mssv4, dob } };
+    }
+
+    function openLegacySecurityModal(accountType) {
+      window.__pendingAfterLegacyAccountType = accountType || 'returning';
+      mountSecurityFields('legacySecurityMount', 'leg', null);
+      document.getElementById('legacySecurityError')?.classList.add('hidden');
+      document.getElementById('legacySecurityModal')?.classList.remove('hidden');
+    }
+
+    function hasSeenUniverseToday(acc) {
+      const todayIso = getLocalTodayIso();
+      if (acc && acc.lastUniverseDate === todayIso) return true;
+      if (state && state.lastUniverseDate === todayIso) return true;
+      try {
+        const key = 'binmed_universe_seen_' + (acc ? acc.id : 'guest');
+        if (localStorage.getItem(key) === todayIso) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function markUniverseSeenToday() {
+      const todayIso = getLocalTodayIso();
+      const acc = getCurrentAccount();
+      let changed = false;
+      if (state && state.lastUniverseDate !== todayIso) {
+        state.lastUniverseDate = todayIso;
+        changed = true;
+      }
+      if (acc) {
+        const accounts = getStoredAccounts();
+        const idx = accounts.findIndex(a => a.id === acc.id);
+        if (idx >= 0 && accounts[idx].lastUniverseDate !== todayIso) {
+          accounts[idx].lastUniverseDate = todayIso;
+          saveStoredAccounts(accounts);
+          changed = true;
+        }
+        try { localStorage.setItem('binmed_universe_seen_' + acc.id, todayIso); } catch (e) {}
+        if (changed) {
+          saveAccountPayload(acc.id, state);
+          scheduleCloudPush(accounts[idx] || acc);
+        }
+      } else {
+        try { localStorage.setItem('binmed_universe_seen_guest', todayIso); } catch (e) {}
+      }
+    }
+
+    function maybeOpenDailyUniverseOverlay() {
+      const acc = getCurrentAccount();
+      if (hasSeenUniverseToday(acc)) {
+        maybeTriggerOnboardingTourAfterEntry();
+        return;
+      }
+      openUniverseOverlay(true);
+    }
+
     function handlePostAuthEntry(accountType) {
       pendingOnboardingAccountType = accountType; // 'new' or 'returning'
       closeAuthModal();
       const acc = getCurrentAccount();
+      // Bắt buộc tài khoản cũ chưa có 4 thông tin bảo mật phải bổ sung ngay (không cho đóng)
+      if (acc && !getEffectiveAccountSecurity(acc)) {
+        openLegacySecurityModal(accountType);
+        return;
+      }
       // Tài khoản mới luôn hiện điều khoản; tài khoản cũ chưa từng đồng ý cũng hiện 1 lần, đã đồng ý rồi thì bỏ qua
       const needsTerms = (accountType === 'new') || !hasAcceptedTermsForAccount(acc);
       if (needsTerms) {
@@ -10138,6 +10745,8 @@
         if (!displayName || !username) return showErr('Vui lòng nhập đầy đủ họ tên và email/tên đăng nhập.');
         if (pass1.length < 4) return showErr('Mật khẩu cần tối thiểu 4 ký tự.');
         if (pass1 !== pass2) return showErr('Mật khẩu xác nhận không khớp.');
+        const secCheck = readAndValidateSecurityFields('reg');
+        if (!secCheck.ok) return showErr(secCheck.error);
 
         const accounts = getStoredAccounts();
         if (accounts.some(a => a.username.toLowerCase() === username.toLowerCase())) {
@@ -10161,6 +10770,8 @@
           studentId,
           avatar: pendingRegAvatar || '🩺',
           passwordHash,
+          security: secCheck.data,
+          lastUniverseDate: null,
           cloudUrl: DEFAULT_CLOUD_URL,
           createdAt: nowIso,
           lastLoginAt: nowIso,
@@ -10173,6 +10784,7 @@
         if (!keepCurrent) {
           state = getSampleState();
         }
+        state.accountSecurity = secCheck.data;
         saveAccountPayload(id, state);
         syncPlannerInputsFromState();
         renderAll();
@@ -10219,6 +10831,8 @@
             studentId: cloudData.studentId || '',
             avatar: cloudData.avatar || '',
             passwordHash: cloudData.passwordHash || hash,
+            security: cloudData.security || (cloudData.state && cloudData.state.accountSecurity) || null,
+            lastUniverseDate: cloudData.lastUniverseDate || (cloudData.state && cloudData.state.lastUniverseDate) || null,
             cloudUrl: DEFAULT_CLOUD_URL,
             createdAt: cloudData.createdAt || nowIso,
             lastLoginAt: nowIso,
@@ -10254,6 +10868,14 @@
         const nowIso = new Date().toISOString();
         accounts[idx].lastLoginAt = nowIso;
         accounts[idx].cloudUrl = getAccountCloudUrl(acc);
+        if (cloudData) {
+          const cSec = cloudData.security || (cloudData.state && cloudData.state.accountSecurity) || null;
+          if (cSec && !accounts[idx].security) accounts[idx].security = cSec;
+          const cUni = cloudData.lastUniverseDate || (cloudData.state && cloudData.state.lastUniverseDate) || null;
+          if (cUni && (!accounts[idx].lastUniverseDate || cUni > accounts[idx].lastUniverseDate)) {
+            accounts[idx].lastUniverseDate = cUni;
+          }
+        }
         saveStoredAccounts(accounts);
         setActiveSessionId(acc.id);
 
@@ -10297,6 +10919,214 @@
         e.target.reset();
         showToast(`Đăng nhập thành công! Đã khôi phục tiến trình mới nhất của ${acc.displayName}.`);
         handlePostAuthEntry('returning');
+      });
+
+      // Forgot Password / Reset Password Flow (Local + Firebase Cloud)
+      let pendingResetTarget = null; // { username, localIdx, cloudData, displayName, studentId }
+
+      function normalizeResetIdentity(val) {
+        return String(val || '')
+          .trim()
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/đ/g, 'd')
+          .replace(/\s+/g, ' ');
+      }
+
+      function resetForgotPasswordFormUI(prefillUser = '') {
+        pendingResetTarget = null;
+        const userIn = document.getElementById('authResetUser');
+        const p1 = document.getElementById('authResetNewPass');
+        const p2 = document.getElementById('authResetNewPass2');
+        if (userIn) userIn.value = prefillUser || '';
+        if (p1) p1.value = '';
+        if (p2) p2.value = '';
+        mountSecurityFields('authResetSecurityMount', 'fg', null);
+        document.getElementById('authResetStep1')?.classList.remove('hidden');
+        document.getElementById('authResetStep2')?.classList.add('hidden');
+        document.getElementById('authResetError')?.classList.add('hidden');
+      }
+
+      document.getElementById('btnForgotPassword')?.addEventListener('click', () => {
+        const typedUser = document.getElementById('authLoginUser')?.value.trim() || '';
+        resetForgotPasswordFormUI(typedUser);
+        setAuthOutMode('reset');
+        setTimeout(() => {
+          const focusEl = typedUser
+            ? document.getElementById('fg_friends')
+            : document.getElementById('authResetUser');
+          if (focusEl) focusEl.focus();
+        }, 40);
+      });
+
+      document.getElementById('btnBackToLoginFromReset')?.addEventListener('click', () => {
+        resetForgotPasswordFormUI('');
+        setAuthOutMode('login');
+      });
+
+      document.getElementById('btnAuthResetVerify')?.addEventListener('click', async () => {
+        const errEl = document.getElementById('authResetError');
+        const showErr = (msg) => { errEl.textContent = msg; errEl.classList.remove('hidden'); };
+        errEl.classList.add('hidden');
+
+        const username = document.getElementById('authResetUser')?.value.trim() || '';
+        if (!username) return showErr('Vui lòng nhập Email hoặc Tên đăng nhập.');
+        const secIn = readAndValidateSecurityFields('fg');
+        if (!secIn.ok) return showErr(secIn.error);
+
+        const btn = document.getElementById('btnAuthResetVerify');
+        const oldLabel = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = 'Đang kiểm tra...'; }
+
+        try {
+          const accounts = getStoredAccounts();
+          const localIdx = accounts.findIndex(a => a.username.toLowerCase() === username.toLowerCase());
+          const localAcc = localIdx >= 0 ? accounts[localIdx] : null;
+          let cloudData = null;
+          try {
+            cloudData = await fetchCloudAccountRecord(username, localAcc ? getAccountCloudUrl(localAcc) : DEFAULT_CLOUD_URL);
+          } catch (err) { /* allow local verification if offline */ }
+
+          if (!localAcc && (!cloudData || !cloudData.username)) {
+            return showErr('Không tìm thấy tài khoản trên thiết bị và trên Cloud.');
+          }
+
+          const storedSec =
+            (cloudData && cloudData.security) ||
+            (cloudData && cloudData.state && cloudData.state.accountSecurity) ||
+            (localAcc && localAcc.security) ||
+            null;
+
+          if (!isValidSecurityObj(storedSec)) {
+            return showErr('Tài khoản cũ này chưa cài 4 thông tin bảo mật. Hãy đăng nhập để hoàn tất cài đặt trước.');
+          }
+
+          const matched =
+            normalizeResetIdentity(secIn.data.friends) === normalizeResetIdentity(storedSec.friends) &&
+            secIn.data.color === storedSec.color &&
+            secIn.data.mssv4 === storedSec.mssv4 &&
+            secIn.data.dob === storedSec.dob;
+
+          if (!matched) {
+            return showErr('4 thông tin xác minh chưa khớp. Vui lòng kiểm tra lại bạn thân, màu sắc, 4 số cuối MSSV và ngày sinh.');
+          }
+
+          const canonicalUser = (cloudData && cloudData.username) || (localAcc && localAcc.username) || username;
+          const displayName = (cloudData && cloudData.displayName) || (localAcc && localAcc.displayName) || canonicalUser;
+          const studentId = (cloudData && cloudData.studentId) || (localAcc && localAcc.studentId) || '';
+
+          pendingResetTarget = { username: canonicalUser, localIdx, cloudData, displayName, studentId, security: storedSec };
+          const box = document.getElementById('authResetVerifiedBox');
+          if (box) {
+            box.textContent = `Xác minh thành công: ${displayName} (${canonicalUser}). Đặt mật khẩu mới bên dưới.`;
+          }
+          document.getElementById('authResetStep1')?.classList.add('hidden');
+          document.getElementById('authResetStep2')?.classList.remove('hidden');
+          document.getElementById('authResetNewPass')?.focus();
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = oldLabel || 'Xác minh & Tiếp tục'; }
+        }
+      });
+
+      document.getElementById('authResetForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('authResetError');
+        const showErr = (msg) => { errEl.textContent = msg; errEl.classList.remove('hidden'); };
+        errEl.classList.add('hidden');
+
+        if (!pendingResetTarget) {
+          document.getElementById('btnAuthResetVerify')?.click();
+          return;
+        }
+
+        const p1 = document.getElementById('authResetNewPass')?.value || '';
+        const p2 = document.getElementById('authResetNewPass2')?.value || '';
+        if (p1.length < 4) return showErr('Mật khẩu mới cần tối thiểu 4 ký tự.');
+        if (p1 !== p2) return showErr('Mật khẩu xác nhận không khớp.');
+
+        const btn = document.getElementById('btnAuthResetConfirm');
+        const oldLabel = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.textContent = 'Đang cập nhật...'; }
+
+        try {
+          const { username, cloudData, displayName, studentId } = pendingResetTarget;
+          const newHash = await hashPassword(p1, username.toLowerCase());
+          const nowIso = new Date().toISOString();
+          const accounts = getStoredAccounts();
+          let idx = accounts.findIndex(a => a.username.toLowerCase() === username.toLowerCase());
+
+          if (idx < 0) {
+            const importedAcc = {
+              id: (cloudData && cloudData.id) || ('acc_' + Date.now()),
+              username,
+              displayName,
+              studentId,
+              avatar: (cloudData && cloudData.avatar) || '',
+              passwordHash: newHash,
+              cloudUrl: DEFAULT_CLOUD_URL,
+              createdAt: (cloudData && cloudData.createdAt) || nowIso,
+              lastLoginAt: nowIso,
+              lastSavedAt: (cloudData && cloudData.updatedAt) || nowIso,
+              lastSyncedAt: nowIso
+            };
+            accounts.push(importedAcc);
+            idx = accounts.length - 1;
+          } else {
+            accounts[idx].passwordHash = newHash;
+            accounts[idx].lastLoginAt = nowIso;
+            accounts[idx].cloudUrl = getAccountCloudUrl(accounts[idx]);
+          }
+          saveStoredAccounts(accounts);
+          const activeAcc = accounts[idx];
+          setActiveSessionId(activeAcc.id);
+
+          // Update passwordHash on Cloud via PATCH so existing grades/state are never overwritten
+          let cloudPatched = false;
+          try {
+            const endpoint = getCloudRecordEndpoint(activeAcc);
+            if (cloudData && cloudData.username) {
+              const patchRes = await fetch(endpoint, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                cache: 'no-store',
+                body: JSON.stringify({ passwordHash: newHash, updatedAt: nowIso })
+              });
+              cloudPatched = patchRes.ok;
+            } else {
+              cloudPatched = await pushAccountToCloud(activeAcc, true);
+            }
+          } catch (err) { /* offline fallback: local password still updated */ }
+
+          // Restore latest state from Cloud or Local
+          const localPayload = loadAccountPayload(activeAcc.id);
+          const cloudState = extractCloudState(cloudData);
+          const localState = normalizeLoadedState(localPayload && localPayload.state ? localPayload.state : localPayload);
+          if (cloudState) {
+            state = cloudState;
+            saveAccountPayload(activeAcc.id, state, {
+              updatedAt: (cloudData && cloudData.updatedAt) || nowIso,
+              revision: (cloudData && typeof cloudData.revision === 'number') ? cloudData.revision : 1,
+              dirty: false
+            });
+          } else if (localState) {
+            state = localState;
+          } else {
+            state = getSampleState();
+            saveAccountPayload(activeAcc.id, state, { dirty: true });
+          }
+
+          syncPlannerInputsFromState();
+          renderAll();
+          updateAuthUI();
+          resetForgotPasswordFormUI('');
+          showToast(cloudPatched
+            ? `Đã cấp lại mật khẩu mới cho ${activeAcc.displayName} và đồng bộ Cloud!`
+            : `Đã cấp lại mật khẩu mới trên thiết bị cho ${activeAcc.displayName}!`);
+          handlePostAuthEntry('returning');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = oldLabel || 'Cấp lại mật khẩu & Đăng nhập'; }
+        }
       });
 
       // Avatar Picker & Upload (Register)
@@ -10384,6 +11214,61 @@
           updateAuthUI();
           pushAccountToCloud(accounts[idx], true);
           showToast('Đã cập nhật hồ sơ & ảnh đại diện!');
+        }
+      });
+
+      // Init 4-field security mount on Register form
+      mountSecurityFields('authRegSecurityMount', 'reg', null);
+
+      // Profile 4-field Security Update Submit
+      document.getElementById('authEditSecurityForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('authProfileSecError');
+        if (errEl) errEl.classList.add('hidden');
+        const res = readAndValidateSecurityFields('prof');
+        if (!res.ok) {
+          if (errEl) { errEl.textContent = res.error; errEl.classList.remove('hidden'); }
+          return;
+        }
+        const acc = getCurrentAccount();
+        if (!acc) return;
+        const accounts = getStoredAccounts();
+        const idx = accounts.findIndex(a => a.id === acc.id);
+        if (idx >= 0) {
+          accounts[idx].security = res.data;
+          saveStoredAccounts(accounts);
+          state.accountSecurity = res.data;
+          saveAccountPayload(acc.id, state);
+          updateAuthUI();
+          await pushAccountToCloud(accounts[idx], true);
+          showToast('Đã lưu và đồng bộ 4 thông tin bảo mật!');
+        }
+      });
+
+      // Blocking Legacy Account Security Setup Submit
+      document.getElementById('legacySecurityForm')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const errEl = document.getElementById('legacySecurityError');
+        if (errEl) errEl.classList.add('hidden');
+        const res = readAndValidateSecurityFields('leg');
+        if (!res.ok) {
+          if (errEl) { errEl.textContent = res.error; errEl.classList.remove('hidden'); }
+          return;
+        }
+        const acc = getCurrentAccount();
+        if (!acc) return;
+        const accounts = getStoredAccounts();
+        const idx = accounts.findIndex(a => a.id === acc.id);
+        if (idx >= 0) {
+          accounts[idx].security = res.data;
+          saveStoredAccounts(accounts);
+          state.accountSecurity = res.data;
+          saveAccountPayload(acc.id, state);
+          updateAuthUI();
+          document.getElementById('legacySecurityModal')?.classList.add('hidden');
+          showToast('Đã lưu 4 thông tin bảo mật cho tài khoản!');
+          pushAccountToCloud(accounts[idx], true);
+          handlePostAuthEntry(window.__pendingAfterLegacyAccountType || 'returning');
         }
       });
 
@@ -10827,6 +11712,7 @@
       }
       const overlay = document.getElementById('universeScratchOverlay');
       if (overlay) overlay.classList.add('u-hidden');
+      markUniverseSeenToday();
       maybeTriggerOnboardingTourAfterEntry();
     }
 
@@ -10892,6 +11778,12 @@
       // 1. Đăng nhập / Tạo tài khoản luôn hiện TRƯỚC điều khoản sử dụng
       if (!acc) {
         enforceMandatoryAuthGate('login');
+        return;
+      }
+      // 1.5. Tài khoản cũ chưa cài 4 thông tin bảo mật -> bắt buộc bổ sung ngay
+      if (!getEffectiveAccountSecurity(acc)) {
+        pendingOnboardingAccountType = 'returning';
+        openLegacySecurityModal('returning');
         return;
       }
       // 2. Tài khoản đã đồng ý điều khoản trước đó thì không hiện lại nữa
@@ -11520,9 +12412,10 @@
       const modal = document.getElementById('transcriptImportModal');
       const sel = document.getElementById('importTargetSemester');
       if (sel && state && Array.isArray(state.semesters)) {
-        sel.innerHTML = state.semesters.map((s) =>
-          `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.year)})</option>`
-        ).join('');
+        sel.innerHTML = state.semesters.map((s) => {
+          const yLbl = getStudyYearLabel(s.year);
+          return `<option value="${escapeHtml(s.id)}">${yLbl ? yLbl + ' · ' : ''}${escapeHtml(s.name)} (${escapeHtml(s.year)})</option>`;
+        }).join('');
       }
       document.getElementById('importPreviewSection')?.classList.add('hidden');
       document.getElementById('importParseStatus')?.classList.add('hidden');
@@ -12734,7 +13627,7 @@
         modal.classList.remove('hidden');
         if (window.lucide) lucide.createIcons();
       } else {
-        openUniverseOverlay(true);
+        maybeOpenDailyUniverseOverlay();
       }
     }
 
@@ -12824,7 +13717,7 @@
         saveAudioPrefs();
         document.getElementById('audioConsentModal')?.classList.add('hidden');
         startHealingAudio();
-        openUniverseOverlay(true);
+        maybeOpenDailyUniverseOverlay();
       });
 
       document.getElementById('btnAudioConsentNo')?.addEventListener('click', () => {
@@ -12832,7 +13725,7 @@
         saveAudioPrefs();
         pauseHealingAudio();
         document.getElementById('audioConsentModal')?.classList.add('hidden');
-        openUniverseOverlay(true);
+        maybeOpenDailyUniverseOverlay();
       });
     }
 
@@ -13835,6 +14728,7 @@
       let hunterPreviewLevel = null;
       let hunterManualOverride = false;
       let hunterLastVipMsg = '';
+      let hunterSelectedSemId = null;
 
       function ensureHunterState() {
         if (!state.hunter || typeof state.hunter !== 'object') {
@@ -14236,18 +15130,58 @@
         document.getElementById('hunterStatPerks').textContent = `${current.level} / 6`;
         document.getElementById('hunterLadderSummaryPill').textContent = `Đã mở ${current.level} / 6`;
 
-        // Season Quests (latest active semester)
-        const activeSem = (state.semesters && state.semesters.length) ? state.semesters[state.semesters.length - 1] : null;
-        document.getElementById('hunterActiveSemPill').textContent = activeSem ? activeSem.name : 'Toàn khóa';
+        // Season Quests (auto-select latest semester with grades, user can switch freely)
+        const semesters = Array.isArray(state.semesters) ? state.semesters : [];
+        const semHasGrades = (semId) => {
+          const list = (state.courses || []).filter(c => c.semesterId === semId);
+          if (!list.length) return false;
+          const st = calcStatsForCourses(list);
+          return (st.gpaCredits || 0) > 0 || (st.completedCount || 0) > 0;
+        };
+
+        if (!hunterSelectedSemId || !semesters.some(s => s.id === hunterSelectedSemId)) {
+          let latestGraded = null;
+          for (let i = semesters.length - 1; i >= 0; i--) {
+            if (semHasGrades(semesters[i].id)) {
+              latestGraded = semesters[i].id;
+              break;
+            }
+          }
+          hunterSelectedSemId = latestGraded || (semesters.length ? semesters[semesters.length - 1].id : '__ALL__');
+        }
+
+        const semSel = document.getElementById('hunterSemSelect');
+        if (semSel) {
+          if (semesters.length) {
+            const orderedSems = [...semesters].reverse();
+            semSel.innerHTML = orderedSems.map(s => {
+              const esc = (v) => String(v || '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+              const yearLabel = (typeof getStudyYearLabel === 'function' && s.year) ? getStudyYearLabel(s.year) : '';
+              const safeName = esc(s.name || 'Học kỳ');
+              const safeYear = esc(s.year || '');
+              const fullLabel = `${yearLabel ? yearLabel + ' · ' : ''}${safeName}${safeYear ? ' (' + safeYear + ')' : ''}`;
+              return `<option value="${s.id}">${fullLabel}</option>`;
+            }).join('');
+            semSel.value = hunterSelectedSemId;
+            semSel.disabled = false;
+          } else {
+            semSel.innerHTML = '<option value="__ALL__">Toàn khóa</option>';
+            semSel.value = '__ALL__';
+            semSel.disabled = true;
+          }
+        }
+
+        const activeSem = semesters.find(s => s.id === hunterSelectedSemId) || null;
         const semCourses = activeSem ? (state.courses || []).filter(c => c.semesterId === activeSem.id) : (state.courses || []);
         const semStats = calcStatsForCourses(semCourses);
         const semA = (semStats.counts && semStats.counts.A) || 0;
         const semGpa = semStats.gpa4 || 0;
+        const hasSemGrades = (semStats.gpaCredits || 0) > 0;
 
         const quests = [
-          { label: 'Đạt ≥ 2 môn A trong kỳ', reward: '+1 Chuỗi HK', done: semA >= 2, prog: `${Math.min(semA, 2)}/2` },
-          { label: 'Không nợ học phần F', reward: 'Huy hiệu 0 nợ môn', done: (stats.failedCredits || 0) === 0 && stats.gpaCredits > 0, prog: (stats.failedCredits || 0) === 0 ? 'Đạt' : `Nợ ${stats.failedCredits} TC` },
-          { label: 'GPA học kỳ ≥ 3.60', reward: 'Hạng Xuất sắc', done: semGpa >= 3.6, prog: semGpa.toFixed(2) },
+          { label: 'Đạt ≥ 2 môn A trong kỳ', reward: '+1 Chuỗi HK', done: semA >= 2, prog: hasSemGrades ? `${Math.min(semA, 2)}/2` : 'Chưa có điểm' },
+          { label: 'Không nợ học phần F', reward: 'Huy hiệu 0 nợ môn', done: hasSemGrades && (semStats.failedCredits || 0) === 0, prog: !hasSemGrades ? 'Chưa có điểm' : ((semStats.failedCredits || 0) === 0 ? 'Đạt' : `Nợ ${semStats.failedCredits} TC`) },
+          { label: 'GPA học kỳ ≥ 3.60', reward: 'Hạng Xuất sắc', done: hasSemGrades && semGpa >= 3.6, prog: hasSemGrades ? semGpa.toFixed(2) : 'Chưa có điểm' },
           { label: 'Tích lũy 20 môn A', reward: 'Theme Cực Quang', done: countA >= 20, prog: `${Math.min(countA, 20)}/20` }
         ];
         document.getElementById('hunterSeasonQuestsList').innerHTML = quests.map(q => `
@@ -14470,6 +15404,14 @@
           h.showStreak = e.target.checked;
           saveState();
           drawHunterShareCard();
+        });
+      }
+
+      const semSelEl = document.getElementById('hunterSemSelect');
+      if (semSelEl) {
+        semSelEl.addEventListener('change', (e) => {
+          hunterSelectedSemId = e.target.value;
+          renderHunterHub();
         });
       }
 
